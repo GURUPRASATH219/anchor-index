@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anchor Index Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#171c3d;--soft:#575c7c;--line:#dcdde8;--sea:#2b3fae;--deep:#1e2d85;--mid:#8d9be6;--sky:#fbe3da;--red:#ff7d61;--pale:#f3f4fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1.1}h3{font-size:19px;font-weight:600;margin:36px 0 12px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+.go{background:var(--sea);color:#fff;border:0;border-radius:99px;font-weight:500;padding:11px 24px;min-height:46px}.go:hover{background:var(--deep)}.go:disabled{opacity:.6}
+.txt{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;color:inherit}
+.note{color:var(--soft);font-size:14px}
+input:not([type=checkbox]),select{width:100%;min-height:46px;border:1px solid #8b8fae;border-radius:8px;padding:0 12px;background:#fff}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--sky);padding:20px}
+#login form{background:#fff;padding:36px;border-radius:14px;max-width:420px;width:100%;display:grid;gap:16px}#login h1{font-size:38px}#login label{display:grid;gap:5px;font-weight:500}
+#login .ck{display:flex;gap:10px;font-weight:400;align-items:center;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--sea)}#err{color:#b3261e;font-weight:500}#err:empty{display:none}
+header{background:var(--sea);color:#fff;display:flex;align-items:center;gap:6px 20px;padding:10px 24px;flex-wrap:wrap}header b{font-weight:500;font-size:18px;margin-right:auto}header a{color:#fff;text-underline-offset:4px}
+#cols{display:grid;grid-template-columns:320px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:18px;height:calc(100vh - 66px);position:sticky;top:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#list{list-style:none}#list button,#all{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 10px}
+#list b,#all b{font-weight:600;overflow-wrap:anywhere}#list .n{font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}#list span:nth-child(3){grid-column:1/-1}
+#list button:hover,#all:hover{background:#fdf1ec}#list button[aria-current=true],#all[aria-current=true]{background:var(--pale)}.tag{color:#b3401f;font-weight:500}
+main{padding:0 0 60px}.in{max-width:920px;margin:0 auto;padding:28px 32px}
+#scene{height:190px;background:var(--sky);overflow:hidden}#scene svg{display:block;width:100%;height:100%}
+.who{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;align-items:flex-start}.who h1{font-size:40px;overflow-wrap:anywhere}.who h1:focus{outline:0}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 48px;margin-top:30px;align-items:end}.num{font-size:96px;font-weight:300;line-height:.9;letter-spacing:-.05em;color:var(--sea)}.num small{font-size:18px;letter-spacing:0;color:var(--soft)}.top h2{font-size:34px;color:var(--sea)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.d{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 84px;gap:2px 18px;align-items:center;padding:7px 10px}.d.p{background:var(--pale);font-weight:600;margin-top:10px}.d.s{color:var(--soft);font-size:15px}.d.s span:first-child{padding-left:18px}
+.d i{display:block;height:11px;background:#e6e8f4;border-radius:9px;overflow:hidden}.d i u{display:block;height:100%;background:var(--mid)}.d.p i u{background:var(--sea)}.d.low i u{background:var(--red)}.d b{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.d em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--soft)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;padding:8px 10px;border-bottom:1px solid var(--line)}.q b{font-weight:500}.q.bad b{color:#b3401f;font-weight:600}h4{margin:18px 0 0;padding:8px 10px;background:var(--pale);font-weight:600;font-size:16px}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.k div{background:var(--pale);padding:16px;border-radius:10px}.k b{display:block;font-size:38px;font-weight:300;color:var(--sea);line-height:1.1}
+@media screen and (max-width:820px){#cols{display:block}aside{height:auto;position:static;border:0}#cols.open aside{display:none}#cols:not(.open) main{display:none}.in{padding:22px 18px}.top,.two{grid-template-columns:minmax(0,1fr)}.num{font-size:76px}.d{grid-template-columns:minmax(0,1fr) 84px}.d i{grid-column:1/-1;grid-row:2}.q{grid-template-columns:minmax(0,1fr) 104px}#scene{height:130px}.k div{padding:12px}.k b{font-size:30px}}
+@media screen and (min-width:821px){#back{display:none}}
+@page{size:A4;margin:11mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,aside,.act,#back{display:none!important}#cols{display:block}main{padding:0}.in{padding:12px 0 0;max-width:none}#scene{height:118px}body{font-size:12px;line-height:1.4}.note,.d em,.d.s{font-size:11px}.who h1{font-size:30px}.num{font-size:62px}.top{margin-top:14px}.top h2{font-size:25px}h3{font-size:14px;margin:15px 0 5px;break-after:avoid}h4{font-size:12.5px;margin-top:9px;padding:4px 8px;break-after:avoid}.d{padding:3px 8px}.d.p{margin-top:5px}.d i{height:8px}.q{padding:3.5px 8px}.d,.q{break-inside:avoid}.qs{break-before:page}.qs h3{margin-top:0}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <form id="f">
+    <div><p class="note">Neuro-Aligned Anchor Index</p><h1>Admin Login</h1></div>
+    <label>Admin Key<input id="key" type="password" autocomplete="current-password"></label>
+    <label class="ck"><input id="stay" type="checkbox">Keep me logged in on this device</label>
+    <p id="err" role="alert"></p>
+    <div><button class="go" id="in">View Results</button></div>
+    <p class="note">The key is in the Settings tab of the admin spreadsheet.</p>
+  </form>
+</div>
+<div id="app" hidden>
+  <header><b>Anchor Index Results</b><a id="sheet" target="_blank" rel="noopener">Spreadsheet</a><button class="txt" id="fresh">Refresh</button><button class="txt" id="out">Log Out</button></header>
+  <div id="cols">
+    <aside>
+      <input id="find" type="search" placeholder="Search name, company or email" aria-label="Search">
+      <select id="co" aria-label="Company"></select>
+      <button id="all"><b>All Leaders</b></button>
+      <ul id="list"></ul>
+      <p class="note" id="none" hidden></p>
+    </aside>
+    <main><button class="txt" id="back" style="margin:8px 14px">Back To The List</button><div id="scene" aria-hidden="true"></div><div class="in" id="view"></div></main>
+  </div>
+</div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxT-WaXC-g8B7_eQC9uLqEXFr_B_pdRpk0vP-Dy2ZteZHpO36msiDqx-8JUsJbkil7T/exec';
+{
+const $=i=>document.getElementById(i),K='anchor_admin_key',RATE=['','Rarely','Occasionally','Sometimes','Often','Consistently'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:0;
+const box=fn=>{try{return fn()}catch(e){return null}};
+const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+let D=null,sel=null,key='';
+
+/* ---- login ---- */
+async function load(k){
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({type:'admin',key:k})}),j=await r.json();
+  if(!j.ok)throw Error(j.error==='key'?'That key is not right. Please check it and try again.':'The dashboard is not ready. Check the Admin Key in the Settings tab.');
+  j.people.forEach(p=>{p.d=j.dims.map((_,i)=>sum(p.answers.slice(i*5,i*5+5)));p.t=sum(p.d);p.title=p.name||'No Details Left'});
+  j.people.sort((a,b)=>b.time-a.time);D=j;key=k;
+}
+function forget(){box(()=>localStorage.removeItem(K));box(()=>sessionStorage.removeItem(K));key='';D=null;sel=null;$('view').innerHTML=$('list').innerHTML='';$('app').hidden=true;$('login').hidden=false}
+async function enter(k,stay){
+  await load(k);
+  box(()=>{sessionStorage.setItem(K,k);if(stay)localStorage.setItem(K,k)});
+  $('login').hidden=true;$('app').hidden=false;$('key').value='';paint();
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();const k=$('key').value.trim(),b=$('in');$('err').textContent='';
+  if(!k){$('err').textContent='Please enter the admin key.';return $('key').focus()}
+  b.disabled=true;b.textContent='Opening…';
+  try{await enter(k,$('stay').checked)}catch(x){$('err').textContent=x instanceof TypeError?'Could not connect. Please try again.':x.message;$('key').focus()}
+  b.disabled=false;b.textContent='View Results';
+};
+$('out').onclick=()=>{forget();$('key').focus()};
+$('fresh').onclick=async()=>{const b=$('fresh');b.disabled=true;b.textContent='Refreshing…';try{await load(key);paint();b.textContent='Refresh'}catch(x){b.textContent='Could Not Refresh'}b.disabled=false};
+
+/* ---- list ---- */
+const companies=()=>[...new Set(D.people.map(p=>p.company).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const shown=()=>{const q=$('find').value.trim().toLowerCase(),c=$('co').value;return D.people.filter(p=>(!c||p.company===c)&&(!q||[p.title,p.company,p.email,p.role].join(' ').toLowerCase().includes(q)))};
+function paint(){
+  const c=$('co').value;$('co').innerHTML='<option value="">All Companies</option>'+companies().map(x=>`<option${x===c?' selected':''}>${esc(x)}</option>`).join('');
+  $('sheet').href=/^https:\/\/docs\.google\.com\//.test(D.sheet)?D.sheet:'#';
+  if(sel&&!D.people.some(p=>p.id===sel))sel=null;
+  list();view();
+}
+function list(){
+  const a=shown();
+  $('list').innerHTML=a.map(p=>`<li><button data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><span class="n">${p.t}</span><span class="note">${esc([p.company,day(p.time)].filter(Boolean).join(', '))}${p.interested?' <span class="tag">Wants it for company</span>':''}</span></button></li>`).join('');
+  $('none').hidden=!!a.length;$('none').textContent=D.people.length?'Nobody matches.':'No results yet. They appear here when someone finishes the survey.';
+  $('all').setAttribute('aria-current',!sel);
+}
+$('find').oninput=()=>{list();if(!sel)view()};$('co').onchange=()=>{sel=null;list();view()};
+const open=id=>{sel=id;list();view();$('cols').classList.add('open');scrollTo(0,0);const h=$('view').querySelector('h1');h&&h.focus({preventScroll:true})};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)};
+$('all').onclick=()=>open(null);$('back').onclick=()=>$('cols').classList.remove('open');
+
+/* ---- the sea: calmer for a higher score ---- */
+function sea(t){
+  const a=2+20*(150-t)/120,f=x=>80+a*Math.sin(x/70)+a*.35*Math.sin(x/30),w=(o,k)=>{let d='M0 260';for(let x=0;x<=1600;x+=10)d+=`L${x} ${(f(x+o)-k).toFixed(1)}`;return d+'L1600 260Z'},y=f(800),r=Math.atan2(f(840)-f(760),80)*46;
+  $('scene').innerHTML=`<svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><circle cx="1130" cy="38" r="20" fill="#fff"/><path d="${w(150,9)}" fill="#8d9be6"/><g transform="translate(800 ${y-8}) rotate(${r})"><path d="M-52-14H52L38 14H-36Z" fill="#ff7d61"/><path d="M-20-14V-36H14V-14Z" fill="#fff"/><path d="M-12-30h8v8h-8zM0-30h8v8H0z" fill="#2b3fae"/></g><path d="${w(0,0)}" fill="#2b3fae"/><path d="M0 260V236Q400 222 800 236T1600 232V260Z" fill="#1e2d85"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M800 ${y+6}V166" stroke-width="1.8"/><g transform="translate(800 164)" stroke-width="4.5"><circle cy="8" r="7" stroke-width="4"/><path d="M0 17V74M-17 29H17M-32 48C-29 67-15 74 0 74S29 67 32 48M-40 57L-32 46L-22 54M40 57L32 46L22 54"/></g></g></svg>`;
+}
+
+/* ---- pages ---- */
+const band=t=>D.bands.find(b=>t>=b[0])||D.bands[D.bands.length-1],r1=x=>Math.round(x*10)/10;
+const bar=(n,v,m,c='',note='')=>`<div class="d ${c}"><span>${esc(n)}</span><i><u style="width:${v/m*100}%"></u></i><b>${r1(v)} / ${m}</b>${note?`<em>${esc(note)}</em>`:''}</div>`;
+function pillars(d,a){
+  const lo=Math.min(...d),flat=lo===Math.max(...d);
+  return D.pillars.map((p,i)=>bar(p,d[i*2]+d[i*2+1],50,'p')+[i*2,i*2+1].map(k=>bar(D.dims[k],d[k],25,!flat&&d[k]===lo?'low':'',D.focus[k])).join('')).join('')
+    +(a?bar('Decision Making (Q26-28)',sum(a.slice(25,28)),15,'s')+bar('Accountability (Q29-30)',sum(a.slice(28)),10,'s'):'');
+}
+function view(){
+  const p=D.people.find(x=>x.id===sel);
+  if(!p){
+    const a=shown(),c=$('co').value,d=D.dims.map((_,i)=>avg(a.map(x=>x.d[i]))),t=avg(a.map(x=>x.t));
+    sea(a.length?t:150);document.title='Anchor Index Results';
+    $('view').innerHTML=`<div class="who"><h1 tabindex="-1">${esc(c||'All Leaders')}</h1>${a.length?'<button class="go act" data-print>Save As PDF</button>':''}</div>`+(a.length?`<div class="k"><div><b>${a.length}</b>Finished</div><div><b>${r1(t)}</b>Average Score /150</div><div><b>${a.filter(x=>x.interested).length}</b>Want It For Company</div></div>
+      <h3>Average By Pillar And Dimension</h3>${pillars(d)}<h3>Leaders In Each Profile</h3>${D.bands.map(b=>{const n=a.filter(x=>band(x.t)===b).length;return`<div class="d"><span>${esc(b[1])}</span><i><u style="width:${n/a.length*100}%"></u></i><b>${n}</b></div>`}).join('')}`:'<p style="margin-top:16px">No results to show yet.</p>');
+    return;
+  }
+  const b=band(p.t),q=p.answers.map((v,i)=>({v,i})),low=[...q].sort((x,y)=>x.v-y.v||x.i-y.i).slice(0,3),item=(x,c)=>`<div class="q ${c}"><span>Q${x.i+1}. ${esc(D.questions[x.i])}</span><b>${x.v} - ${RATE[x.v]||''}</b></div>`;
+  sea(p.t);document.title='Anchor Index Report - '+p.title;
+  $('view').innerHTML=`<div class="who"><div><h1 tabindex="-1">${esc(p.title)}</h1><p style="margin-top:8px">${esc([p.role,p.company].filter(Boolean).join(', '))}</p><p class="note">Completed on ${day(p.time)}</p></div><button class="go act" data-print>Save As PDF</button></div>
+    <p class="note act">${esc([p.email,p.phone,p.source&&'Source: '+p.source,p.status&&'Status: '+p.status].filter(Boolean).join('  |  '))}${p.interested?' <span class="tag">Wants it for their company</span>':''}</p>
+    <div class="top"><div class="num">${p.t} <small>/ 150</small></div><div><p class="note">Profile, score band ${esc(b[2])}</p><h2>${esc(b[1])}</h2></div></div>
+    <div class="two"><div><h3>What It Means (Brain-State Lens)</h3><p>${esc(b[3])}</p></div><div><h3>Recommended Focus</h3><p>${esc(b[4])}</p></div></div>
+    <h3>Scores By Pillar And Dimension</h3>${pillars(p.d,p.answers)}
+    <h3>Lowest-Scoring Behaviours</h3>${low.map(x=>item(x,'bad')).join('')}
+    <div class="qs"><h3>Question By Question</h3>${D.dims.map((n,i)=>`<h4>${esc(n)}</h4>`+q.slice(i*5,i*5+5).map(x=>item(x,'')).join('')).join('')}</div>
+    <p class="note" style="margin-top:28px">Self-rated over the past 30 days. This is a reflection on habits. It does not measure brain activity or diagnose anything.<br>From ${esc(D.brand)}, ${esc(D.contact)}</p>`;
+}
+$('view').onclick=e=>{if(e.target.closest('[data-print]'))print()};
+
+/* ---- start ---- */
+const saved=box(()=>sessionStorage.getItem(K))||box(()=>localStorage.getItem(K));
+if(saved)enter(saved).catch(x=>{if(!(x instanceof TypeError))forget();$('login').hidden=false;$('err').textContent=x instanceof TypeError?'Could not connect. Please try again.':x.message});else $('login').hidden=false;
+}
+</script>
+</body>
+</html>
