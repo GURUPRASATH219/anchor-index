@@ -147,7 +147,7 @@ const brand=()=>{document.querySelectorAll('.brand').forEach(e=>e.textContent=C.
 // Take the latest wording from the admin sheet; the wording above is the fallback
 const ready=()=>{$('start').disabled=false;$('start').textContent='Start The Questions'};
 if(API_URL&&code){$('start').disabled=true;$('start').textContent='Opening…'}
-if(API_URL)fetch(API_URL+(code?'?c='+encodeURIComponent(code):'')).then(r=>r.json()).then(j=>{
+if(API_URL)fetch(API_URL+(code?'?org='+encodeURIComponent(code):'')).then(r=>r.json()).then(j=>{
   if(!j.ok)return ready();
   if(j.brand)C.brand=j.brand;if(j.contact)C.contact=j.contact;brand();
   if(j.questions&&j.questions.length===N&&j.questions.every(Boolean)&&S.i<1){C.questions=j.questions;if(S.i===0)show()}
