@@ -9,7 +9,7 @@
 // If it is empty, the page runs in preview mode and saves nothing.
 const API_URL = 'https://script.google.com/macros/s/AKfycbxT-WaXC-g8B7_eQC9uLqEXFr_B_pdRpk0vP-Dy2ZteZHpO36msiDqx-8JUsJbkil7T/exec';
 </script>
-<meta name="claude:search" content="A 30-question leadership self-assessment. A leader rates one behaviour per screen while an anchor sinks towards the seabed, then leaves contact details to receive the result from the team. No score is shown on the page. Similar to an online quiz or leadership survey.">
+<meta name="claude:search" content="A 30-question leadership self-assessment. A leader enters contact details, then rates one behaviour per screen while an anchor sinks towards the seabed. The team shares the result later. No score is shown on the page. Similar to an online quiz or leadership survey.">
 <meta name="description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
 <meta property="og:title" content="Neuro-Aligned Anchor Index">
 <meta property="og:description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
@@ -48,9 +48,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   <h1>How Steady Is Your Leadership Under Pressure?</h1>
   <h2 class="sub">30 Questions. 5 Minutes. An Honest Look At How You Lead.</h2>
   <p class="lead">Rate 30 everyday leadership behaviours based on the past 30 days. There are no right or wrong answers.</p>
-  <div><button class="go" id="start">Start The Questions</button></div>
+  <div><button class="go" id="start">Get Started</button></div>
   <p id="closed" hidden>Please check the link with the person who sent it, or write to <span class="contact"></span>.</p>
-  <p class="note">Your result is not shown on this page. Leave your details at the end and our team will share it with you. Your answers are saved without your name unless you leave your details.</p>
+  <p class="note">Your result is not shown on this page. Our team will share it with you. Your details and answers are sent to us only when you finish all 30 questions.</p>
   <p class="note">From <span class="brand"></span></p>
 </section>
 <section class="pane" id="ask" hidden>
@@ -60,18 +60,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   <div id="opts" role="group" aria-labelledby="q"></div>
 </section>
 <style>
-#end h2:not(.sub){font-size:clamp(32px,4vw,48px);outline:0}
+#info h2:not(.sub),#end h2:not(.sub){font-size:clamp(32px,4vw,48px);outline:0}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}form>.all{grid-column:1/-1}label{display:grid;gap:5px;font-weight:500;align-content:start}
 input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;border-radius:8px;padding:0 14px;background:#fff}
 .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}.ck input{width:22px;height:22px;accent-color:var(--sea);margin:1px 0 0}
 .hp{position:absolute;left:-9999px}#msg{color:#b3261e;font-weight:500}#msg:empty{display:none}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pane" id="end" hidden>
-  <div id="form">
-    <button class="txt" id="back2" type="button">Back</button>
-    <h2 id="endH" tabindex="-1">Your Answers Are Complete</h2>
-    <h2 class="sub" style="margin:14px 0 24px">Leave Your Details To Receive Your Result</h2>
+<section class="pane" id="info" hidden>
+  <div>
+    <button class="txt" id="back0" type="button">Back</button>
+    <h2 id="infoH" tabindex="-1">Before You Begin</h2>
+    <h2 class="sub" style="margin:14px 0 24px">Tell Us Where To Send Your Result</h2>
     <form id="f" novalidate>
       <label>Your Name<input id="name" autocomplete="name" maxlength="100"></label>
       <label>Your Role<input id="role" autocomplete="organization-title" maxlength="100"></label>
@@ -79,14 +79,19 @@ input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;b
       <label>Work Email<input id="email" type="email" autocomplete="email" maxlength="150"></label>
       <label class="all">Phone Or WhatsApp (Optional)<input id="phone" type="tel" autocomplete="tel" maxlength="30"></label>
       <label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
-      <label class="ck all"><input type="checkbox" id="want"><span>I would like to explore this for my company. (Optional)</span></label>
       <label class="ck all"><input type="checkbox" id="ok"><span><span class="brand"></span> may see my answers and contact me about my result.</span></label>
       <p id="msg" class="all" role="alert"></p>
-      <div class="all"><button class="go" id="send">Submit My Details</button></div>
+      <div class="all"><button class="go">Start The Questions</button></div>
     </form>
     <p class="note" style="margin-top:20px">Questions, or want your details removed? Write to <span class="contact"></span>.</p>
   </div>
-  <div id="sent" hidden><h2 tabindex="-1" id="sentH"></h2><h2 class="sub" id="sentP" style="margin:16px 0 20px"></h2><button class="txt" id="again">Start Again</button></div>
+</section>
+<section class="pane" id="end" hidden>
+  <h2 id="endH" tabindex="-1"></h2>
+  <h2 class="sub" id="endP"></h2>
+  <div id="retry" hidden><button class="go" id="send">Try Again</button></div>
+  <div id="more" hidden><p style="margin-bottom:16px">Would you like your leadership team to take this too?</p><button class="go" id="want">I Want This For My Company</button><p id="wantMsg" role="status"></p></div>
+  <div><button class="txt" id="again" hidden>Start Again</button></div>
 </section>
 <div id="scene" aria-hidden="true"><svg id="sea"></svg></div>
 </main>
@@ -134,25 +139,25 @@ const CONFIG = {
 </script>
 <script>
 {
-const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anchor_index_v1';
+const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anchor_index_v2',FIELDS=['name','role','company','email','phone'];
 const SCALE=['Rarely','Occasionally','Sometimes','Often','Consistently'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-const blank=()=>({id:newId(),a:[],i:-1,saved:false,lead:false});
-let S=blank();
+const blank=()=>({id:newId(),a:[],i:-2,d:{},saved:false,want:false});
+let S=blank(),orgName='';
 try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&Array.isArray(o.a))S=o}catch(e){}
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=new URLSearchParams(location.search),src=(P.get('src')||'').slice(0,40),code=(P.get('c')||'').slice(0,40);
 const brand=()=>{document.querySelectorAll('.brand').forEach(e=>e.textContent=C.brand);document.querySelectorAll('.contact').forEach(e=>e.textContent=C.contact)};brand();
 // Take the latest wording from the admin sheet; the wording above is the fallback
-const ready=()=>{$('start').disabled=false;$('start').textContent='Start The Questions'};
+const ready=()=>{$('start').disabled=false;$('start').textContent='Get Started'};
 if(API_URL&&code){$('start').disabled=true;$('start').textContent='Opening…'}
 if(API_URL)fetch(API_URL+(code?'?org='+encodeURIComponent(code):'')).then(r=>r.json()).then(j=>{
   if(!j.ok)return ready();
   if(j.brand)C.brand=j.brand;if(j.contact)C.contact=j.contact;brand();
   if(j.questions&&j.questions.length===N&&j.questions.every(Boolean)&&S.i<1){C.questions=j.questions;if(S.i===0)show()}
-  if(j.org&&!j.org.active){S.i=-1;show();$('start').textContent='This Link Is Not Open';$('start').disabled=true;$('closed').hidden=false;return}
-  if(j.org&&!$('company').value)$('company').value=j.org.name;
+  if(j.org&&!j.org.active){S.i=-2;show();$('start').textContent='This Link Is Not Open';$('start').disabled=true;$('closed').hidden=false;return}
+  if(j.org){orgName=j.org.name;if(!$('company').value){$('company').value=S.d.company=orgName;keep()}}
   ready();
 }).catch(ready);
 
@@ -182,55 +187,67 @@ $('opts').innerHTML=SCALE.map((s,i)=>`<button type="button" data-v="${i+1}"><b>$
 let lock=false;
 function show(focus){
   const done=S.i>=N;
-  $('intro').hidden=S.i>=0;$('ask').hidden=S.i<0||done;$('end').hidden=!done;
+  $('intro').hidden=S.i>-2;$('info').hidden=S.i!==-1;$('ask').hidden=S.i<0||done;$('end').hidden=!done;
   if(done)return finish(focus);
   aim(16,.12+.88*Math.max(0,S.i)/N);
-  if(S.i<0)return;
+  if(S.i<0){if(focus){scrollTo(0,0);$(S.i===-1?'infoH':'start').focus({preventScroll:true})}return}
   $('q').textContent=C.questions[S.i];$('count').textContent=`Question ${S.i+1} of ${N}`;
   $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.a[S.i]==b.dataset.v));
   if(focus){scrollTo(0,0);$('q').focus({preventScroll:true})}
 }
 function pick(v){
-  if(lock)return;lock=true;S.a[S.i]=v;S.saved=false;keep();
+  if(lock)return;lock=true;S.a[S.i]=v;keep();
   $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',v==b.dataset.v));
   setTimeout(()=>{lock=false;S.i++;keep();show(true)},still?0:220);
 }
-$('start').onclick=()=>{S.i=0;keep();show(true)};
+$('start').onclick=()=>{S.i=-1;keep();show(true)};
+$('back0').onclick=()=>{S.i=-2;keep();show(true)};
 $('back').onclick=()=>{if(lock)return;S.i--;keep();show(true)};
-$('back2').onclick=()=>{S.i=N-1;keep();show(true)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.v)};
 addEventListener('keydown',e=>{if(S.i>=0&&S.i<N&&/^[1-5]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick(+e.key)});
 
-/* ---- last page: collects details, shows no score ---- */
-function finish(focus){
-  aim(4,1);
-  $('form').hidden=S.lead;$('sent').hidden=!S.lead;
-  if(S.lead)thanks();
-  if(focus){scrollTo(0,0);$('endH').focus({preventScroll:true})}
-  if(!S.saved&&API_URL)post({type:'result'}).then(()=>{S.saved=true;keep()}).catch(()=>{});
-}
-async function post(x){
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({id:S.id,answers:S.a,src,code,...x})}),j=await r.json();
-  if(!j.ok)throw Error(j.error);
-}
-$('again').onclick=()=>{S=blank();keep();$('f').reset();show();scrollTo(0,0);$('start').focus()};
-
-/* ---- contact form ---- */
-function thanks(){$('form').hidden=true;$('sent').hidden=false;$('sentH').textContent=API_URL?'Thank You':'Preview Mode: Nothing Was Sent';$('sentP').textContent=API_URL?'Our Team Will Contact You With Your Result':'Details Will Be Saved Once The Google Sheet Is Connected'}
-$('f').onsubmit=async e=>{
+/* ---- details, kept in this tab until the last question is answered ---- */
+FIELDS.forEach(k=>{$(k).value=S.d[k]||'';$(k).addEventListener('input',()=>{S.d[k]=$(k).value;keep()})});
+$('ok').checked=!!S.d.ok;$('ok').onchange=()=>{S.d.ok=$('ok').checked;keep()};
+$('f').onsubmit=e=>{
   e.preventDefault();const v=i=>$(i).value.trim(),bad=(i,m)=>{$('msg').textContent=m;$(i).focus()};$('msg').textContent='';
   if(!v('name'))return bad('name','Please enter your name.');
   if(!v('role'))return bad('role','Please enter your role.');
   if(!v('company'))return bad('company','Please enter your company.');
   if(!/^\S+@\S+\.\S+$/.test(v('email')))return bad('email','Please enter a valid email address.');
-  if(!$('ok').checked)return bad('ok','Please tick the box so we can contact you.');
-  const b=$('send');b.disabled=true;b.textContent='Sending…';
-  try{
-    if(API_URL)await post({type:'lead',consent:true,name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),role:v('role'),interested:$('want').checked,website:v('website')});
-    S.lead=true;keep();thanks();$('sentH').focus();
-  }catch(x){$('msg').textContent='That did not go through. Please try again, or write to '+C.contact+'.'}
-  b.disabled=false;b.textContent='Submit My Details';
+  if(!$('ok').checked)return bad('ok','Please tick the box so we can send you your result.');
+  FIELDS.forEach(k=>S.d[k]=v(k));S.i=0;keep();show(true);
 };
+
+/* ---- last page: sends everything once, shows no score ---- */
+async function post(x){
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({id:S.id,answers:S.a,src,code,...x})}),j=await r.json();
+  if(!j.ok)throw Error(j.error);
+}
+function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('retry').hidden=!retry;$('more').hidden=!done;$('again').hidden=!done;$('want').hidden=S.want;$('wantMsg').textContent=S.want?'Thank you. We will talk to you about it.':''}
+const thanks=()=>API_URL?say('Thank You','Our Team Will Contact You With Your Result',false,true):say('Preview Mode','Nothing Was Sent',false,true);
+let busy=false;
+async function finish(focus){
+  aim(4,1);if(focus)scrollTo(0,0);
+  if(S.saved)thanks();
+  else if(!busy){
+    busy=true;say('Saving Your Answers','This Takes A Few Seconds');
+    try{
+      if(API_URL)await post({type:'lead',consent:S.d.ok===true,name:S.d.name,role:S.d.role,company:S.d.company,email:S.d.email,phone:S.d.phone,website:$('website').value});
+      S.saved=true;keep();thanks();
+    }catch(e){say('Your Answers Were Not Sent','Please Check Your Connection And Try Again',true)}
+    busy=false;
+  }
+  $('endH').focus({preventScroll:true});
+}
+$('send').onclick=()=>finish(true);
+$('want').onclick=async()=>{
+  const b=$('want');b.disabled=true;b.textContent='Sending…';
+  try{if(API_URL)await post({type:'interest'});S.want=true;keep();thanks()}
+  catch(e){$('wantMsg').textContent='That did not go through. Please try again, or write to '+C.contact+'.'}
+  b.disabled=false;b.textContent='I Want This For My Company';
+};
+$('again').onclick=()=>{S=blank();keep();$('f').reset();$('company').value=S.d.company=orgName;show(true)};
 show();
 }
 </script>
