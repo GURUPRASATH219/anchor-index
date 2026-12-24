@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuro-Aligned Anchor Index</title>
+<script>
+// PASTE YOUR GOOGLE LINK BETWEEN THE QUOTES BELOW (it ends in /exec).
+// If it is empty, the page runs in preview mode and saves nothing.
+const API_URL = 'https://script.google.com/macros/s/AKfycbxT-WaXC-g8B7_eQC9uLqEXFr_B_pdRpk0vP-Dy2ZteZHpO36msiDqx-8JUsJbkil7T/exec';
+</script>
+<meta name="claude:search" content="A 30-question leadership self-assessment. A leader rates one behaviour per screen while an anchor sinks towards the seabed, then leaves contact details to receive the result from the team. No score is shown on the page. Similar to an online quiz or leadership survey.">
+<meta name="description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
+<meta property="og:title" content="Neuro-Aligned Anchor Index">
+<meta property="og:description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#171c3d;--soft:#575c7c;--line:#dcdde8;--sea:#2b3fae;--deep:#1e2d85;--sky:#fbe3da;--red:#ff7d61;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h3,b{font-weight:600}h1,h2{font-weight:300;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.go{background:var(--sea);color:#fff;border:0;border-radius:99px;font-weight:500;padding:14px 30px;min-height:52px}.go:hover{background:var(--deep)}.go:disabled{opacity:.6}
+.txt{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
+.note{color:var(--soft);font-size:14px}
+#app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100vh;min-height:100svh}
+#scene{position:sticky;top:0;height:100vh;height:100svh;background:var(--sky);overflow:hidden}#scene svg{display:block;width:100%;height:100%}
+.pane{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:40px clamp(20px,6vw,88px);max-width:760px;width:100%}
+@media(max-width:820px){#app{display:flex;flex-direction:column}#scene{order:-1;position:relative;height:27vh;min-height:170px;flex:none}.pane{justify-content:flex-start;padding:26px 20px 36px;gap:18px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<style>
+#intro h1{font-size:clamp(38px,5.4vw,64px)}.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}#intro .lead{font-size:18px;line-height:1.45;max-width:30em}
+#intro .name{font-weight:500;color:var(--sea)}#ask h2{font-weight:400;font-size:clamp(23px,2.8vw,33px);line-height:1.22;letter-spacing:-.01em;min-height:4.9em;outline:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#opts{display:grid;gap:0;border-top:1px solid var(--line)!important;border:0;padding:0;margin:0}
+#opts button{display:flex;gap:16px;align-items:center;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:0 14px;min-height:56px;transition:background .15s}
+#opts button b{width:1em;font-weight:400;color:var(--sea)}#opts button[aria-pressed=true] b{color:#fff}@media(hover:hover){#opts button:not([aria-pressed=true]):hover{background:#fdf1ec}}#opts button[aria-pressed=true]{background:var(--sea);color:#fff}
+@media(max-width:820px){#app:has(#intro[hidden]) #scene{height:17vh;min-height:112px}#ask{padding-block:8px 16px;gap:10px}#ask h2{font-size:22px;min-height:6.1em}#opts button{min-height:46px}}
+</style>
+<section class="pane" id="intro">
+  <p class="name">Neuro-Aligned Anchor Index</p>
+  <h1>How Steady Is Your Leadership Under Pressure?</h1>
+  <h2 class="sub">30 Questions. 5 Minutes. An Honest Look At How You Lead.</h2>
+  <p class="lead">Rate 30 everyday leadership behaviours based on the past 30 days. There are no right or wrong answers.</p>
+  <div><button class="go" id="start">Start The Questions</button></div>
+  <p id="closed" hidden>Please check the link with the person who sent it, or write to <span class="contact"></span>.</p>
+  <p class="note">Your result is not shown on this page. Leave your details at the end and our team will share it with you. Your answers are saved without your name unless you leave your details.</p>
+  <p class="note">From <span class="brand"></span></p>
+</section>
+<section class="pane" id="ask" hidden>
+  <div class="top"><button class="txt" id="back">Back</button><span id="count" class="note" aria-live="polite"></span></div>
+  <h2 id="q" tabindex="-1"></h2>
+  <p class="note">Over the past 30 days, how often have you done this?</p>
+  <div id="opts" role="group" aria-labelledby="q"></div>
+</section>
+<style>
+#end h2:not(.sub){font-size:clamp(32px,4vw,48px);outline:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}form>.all{grid-column:1/-1}label{display:grid;gap:5px;font-weight:500;align-content:start}
+input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;border-radius:8px;padding:0 14px;background:#fff}
+.ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}.ck input{width:22px;height:22px;accent-color:var(--sea);margin:1px 0 0}
+.hp{position:absolute;left:-9999px}#msg{color:#b3261e;font-weight:500}#msg:empty{display:none}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pane" id="end" hidden>
+  <div id="form">
+    <button class="txt" id="back2" type="button">Back</button>
+    <h2 id="endH" tabindex="-1">Your Answers Are Complete</h2>
+    <h2 class="sub" style="margin:14px 0 24px">Leave Your Details To Receive Your Result</h2>
+    <form id="f" novalidate>
+      <label>Your Name<input id="name" autocomplete="name" maxlength="100"></label>
+      <label>Your Role<input id="role" autocomplete="organization-title" maxlength="100"></label>
+      <label>Company Name<input id="company" autocomplete="organization" maxlength="150"></label>
+      <label>Work Email<input id="email" type="email" autocomplete="email" maxlength="150"></label>
+      <label class="all">Phone Or WhatsApp (Optional)<input id="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+      <label class="ck all"><input type="checkbox" id="want"><span>I would like to explore this for my company. (Optional)</span></label>
+      <label class="ck all"><input type="checkbox" id="ok"><span><span class="brand"></span> may see my answers and contact me about my result.</span></label>
+      <p id="msg" class="all" role="alert"></p>
+      <div class="all"><button class="go" id="send">Submit My Details</button></div>
+    </form>
+    <p class="note" style="margin-top:20px">Questions, or want your details removed? Write to <span class="contact"></span>.</p>
+  </div>
+  <div id="sent" hidden><h2 tabindex="-1" id="sentH"></h2><h2 class="sub" id="sentP" style="margin:16px 0 20px"></h2><button class="txt" id="again">Start Again</button></div>
+</section>
+<div id="scene" aria-hidden="true"><svg id="sea"></svg></div>
+</main>
+
+<script>
+/* Fallback wording. Once connected, the admin spreadsheet overrides the brand, contact and questions. */
+const CONFIG = {
+  brand: 'Ikigai Growth Consulting',
+  contact: 'ikigai.diagnostic@gmail.com',
+
+  // Scoring is kept in the private Google script, not in this public file.
+  questions: [
+    'When a meeting gets tense or heated, I pause to steady myself before responding rather than reacting immediately.',
+    'When I receive unexpected criticism or bad news, I keep my tone and body language calm in front of the team.',
+    'I notice my own early signs of stress (such as impatience, tension, or rushing) before they affect my conversations.',
+    'When a project hits a major setback, I focus the team on practical next steps instead of venting frustration.',
+    'After a difficult or frustrating interaction, I intentionally reset before walking into my next meeting.',
+    'During 1-on-1s, I give my full attention (no checking phones, messages, or emails while someone is speaking).',
+    'Before offering advice or solutions, I ask questions to understand how the other person is experiencing the situation.',
+    "I pick up on shifts in a team member's energy or engagement and check in with them privately.",
+    'I make time to acknowledge what matters to my team members beyond just their immediate task list.',
+    'When someone shares a concern, I reflect back what I heard to make sure I understood them accurately.',
+    'When a team member disagrees with my point of view in a meeting, I thank them or explore their perspective rather than shutting it down.',
+    "I openly admit when I make a mistake or don't know the answer to something.",
+    'When an error or failure occurs, I focus the discussion on what we can learn rather than who is to blame.',
+    'In team discussions, I actively invite quieter members to share their views.',
+    'Team members feel comfortable bringing up bad news, risks, or delays to me early, before they become crises.',
+    'I give specific, timely recognition when someone does good work—explaining what they did and why it mattered.',
+    "I connect day-to-day tasks to the larger purpose or impact of the team's work.",
+    'I give team members meaningful autonomy over how they complete their work rather than dictating every step.',
+    'I check in on what motivates each individual (e.g., growth, stability, mastery, impact) and align their work where possible.',
+    'I celebrate small wins and progress on long projects, not just the final outcome.',
+    'When new data contradicts my initial assumption, I am willing to change my mind without getting defensive.',
+    'When faced with a complex problem, I deliberately consider at least two alternative options before choosing a path.',
+    'When priorities shift suddenly, I help the team drop or pause lower-value work rather than simply piling more on.',
+    'I treat experiments or unfamiliar approaches as learning opportunities rather than threats to the current way of working.',
+    'I seek out input from people outside my usual circle or with different working styles to challenge my blind spots.',
+    'When making decisions that affect the team, I explain the reasoning and trade-offs behind the final choice.',
+    'I make clear, timely decisions when there is enough information, rather than leaving the team stuck in uncertainty.',
+    'Before locking in a major decision, I clarify who needs to be consulted versus who has the final call.',
+    'At the end of meetings, I confirm who owns each action item and by when it will be delivered.',
+    'When someone misses a commitment, I address it directly and respectfully to reset expectations and remove roadblocks.'
+  ]
+};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anchor_index_v1';
+const SCALE=['Rarely','Occasionally','Sometimes','Often','Consistently'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const blank=()=>({id:newId(),a:[],i:-1,saved:false,lead:false});
+let S=blank();
+try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&Array.isArray(o.a))S=o}catch(e){}
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=new URLSearchParams(location.search),src=(P.get('src')||'').slice(0,40),code=(P.get('c')||'').slice(0,40);
+const brand=()=>{document.querySelectorAll('.brand').forEach(e=>e.textContent=C.brand);document.querySelectorAll('.contact').forEach(e=>e.textContent=C.contact)};brand();
+// Take the latest wording from the admin sheet; the wording above is the fallback
+const ready=()=>{$('start').disabled=false;$('start').textContent='Start The Questions'};
+if(API_URL&&code){$('start').disabled=true;$('start').textContent='Opening…'}
+if(API_URL)fetch(API_URL+(code?'?c='+encodeURIComponent(code):'')).then(r=>r.json()).then(j=>{
+  if(!j.ok)return ready();
+  if(j.brand)C.brand=j.brand;if(j.contact)C.contact=j.contact;brand();
+  if(j.questions&&j.questions.length===N&&j.questions.every(Boolean)&&S.i<1){C.questions=j.questions;if(S.i===0)show()}
+  if(j.org&&!j.org.active){S.i=-1;show();$('start').textContent='This Link Is Not Open';$('start').disabled=true;$('closed').hidden=false;return}
+  if(j.org&&!$('company').value)$('company').value=j.org.name;
+  ready();
+}).catch(ready);
+
+/* ---- the sea: the anchor sinks with progress; the sea calms on the last page ---- */
+const svg=$('sea'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,amp=16,dep=.12,tAmp=16,tDep=.12,ph=0;
+svg.innerHTML='<rect id="s1" fill="#fbe3da"/><circle id="sun" fill="#fff"/><path id="w2" fill="#8d9be6"/><g id="boat"><path d="M-52-14H52L38 14H-36Z" fill="#ff7d61"/><path d="M-20-14V-36H14V-14Z" fill="#fff"/><path d="M-12-30h8v8h-8zM0-30h8v8H0z" fill="#2b3fae"/></g><path id="w1" fill="#2b3fae"/><path id="bed" fill="#1e2d85"/><path id="ch" stroke="#fff" stroke-width="1.8" fill="none"/><g id="an" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cy="8" r="7" stroke-width="4"/><path d="M0 17V74M-17 29H17M-32 48C-29 67-15 74 0 74S29 67 32 48M-40 57L-32 46L-22 54M40 57L32 46L22 54"/></g>';
+const wave=(y,a,p,l)=>{let d='M0 '+H;for(let x=0;x<=W+12;x+=12)d+='L'+x+' '+(y+a*Math.sin(x/l+p)+a*.35*Math.sin(x/l*2.3+p*1.4)).toFixed(1);return d+'L'+(W+12)+' '+H+'Z'};
+const set=(i,o)=>{for(const k in o)$(i).setAttribute(k,o[k])};
+function draw(){
+  if(!W)return;
+  const y=H*(H<330?.36:.3),k=Math.min(1,Math.max(.55,H/620)),a=amp*k,cx=W/2,l=Math.max(60,W/9),f=x=>y+a*Math.sin(x/l+ph)+a*.35*Math.sin(x/l*2.3+ph*1.4);
+  const by=f(cx),r=Math.atan2(f(cx+40)-f(cx-40),80)*57.3*.8,top=by+6*k,floor=H-Math.max(16,H*.07),ay=top+(floor-72*k-top)*dep;
+  set('s1',{width:W,height:H});set('sun',{cx:W*.8,cy:y*.42,r:26*k});
+  set('w2',{d:wave(y-10*k,a*.9,-ph*.7+2,l*1.2)});set('w1',{d:wave(y,a,ph,l)});
+  set('boat',{transform:`translate(${cx} ${by-8*k}) rotate(${r}) scale(${k})`});
+  set('bed',{d:`M0 ${H}V${floor}Q${W*.25} ${floor-14*k} ${W*.5} ${floor}T${W} ${floor-4}V${H}Z`});
+  set('ch',{d:`M${cx} ${top}V${Math.max(top,ay)}`});set('an',{transform:`translate(${cx} ${ay}) scale(${k})`});
+}
+const ro=new ResizeObserver(()=>{W=svg.clientWidth;H=svg.clientHeight;draw()});ro.observe(svg);
+function tick(){amp+=(tAmp-amp)*.04;dep+=(tDep-dep)*.07;ph+=.018;if(scrollY<H||innerWidth>820)draw();requestAnimationFrame(tick)}
+const aim=(a,d)=>{tAmp=a;tDep=d;if(still){amp=a;dep=d;draw()}};
+if(!still)tick();
+
+/* ---- questions ---- */
+$('opts').innerHTML=SCALE.map((s,i)=>`<button type="button" data-v="${i+1}"><b>${i+1}</b>${s}</button>`).join('');
+let lock=false;
+function show(focus){
+  const done=S.i>=N;
+  $('intro').hidden=S.i>=0;$('ask').hidden=S.i<0||done;$('end').hidden=!done;
+  if(done)return finish(focus);
+  aim(16,.12+.88*Math.max(0,S.i)/N);
+  if(S.i<0)return;
+  $('q').textContent=C.questions[S.i];$('count').textContent=`Question ${S.i+1} of ${N}`;
+  $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.a[S.i]==b.dataset.v));
+  if(focus){scrollTo(0,0);$('q').focus({preventScroll:true})}
+}
+function pick(v){
+  if(lock)return;lock=true;S.a[S.i]=v;S.saved=false;keep();
+  $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',v==b.dataset.v));
+  setTimeout(()=>{lock=false;S.i++;keep();show(true)},still?0:220);
+}
+$('start').onclick=()=>{S.i=0;keep();show(true)};
+$('back').onclick=()=>{if(lock)return;S.i--;keep();show(true)};
+$('back2').onclick=()=>{S.i=N-1;keep();show(true)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.v)};
+addEventListener('keydown',e=>{if(S.i>=0&&S.i<N&&/^[1-5]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick(+e.key)});
+
+/* ---- last page: collects details, shows no score ---- */
+function finish(focus){
+  aim(4,1);
+  $('form').hidden=S.lead;$('sent').hidden=!S.lead;
+  if(S.lead)thanks();
+  if(focus){scrollTo(0,0);$('endH').focus({preventScroll:true})}
+  if(!S.saved&&API_URL)post({type:'result'}).then(()=>{S.saved=true;keep()}).catch(()=>{});
+}
+async function post(x){
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({id:S.id,answers:S.a,src,code,...x})}),j=await r.json();
+  if(!j.ok)throw Error(j.error);
+}
+$('again').onclick=()=>{S=blank();keep();$('f').reset();show();scrollTo(0,0);$('start').focus()};
+
+/* ---- contact form ---- */
+function thanks(){$('form').hidden=true;$('sent').hidden=false;$('sentH').textContent=API_URL?'Thank You':'Preview Mode: Nothing Was Sent';$('sentP').textContent=API_URL?'Our Team Will Contact You With Your Result':'Details Will Be Saved Once The Google Sheet Is Connected'}
+$('f').onsubmit=async e=>{
+  e.preventDefault();const v=i=>$(i).value.trim(),bad=(i,m)=>{$('msg').textContent=m;$(i).focus()};$('msg').textContent='';
+  if(!v('name'))return bad('name','Please enter your name.');
+  if(!v('role'))return bad('role','Please enter your role.');
+  if(!v('company'))return bad('company','Please enter your company.');
+  if(!/^\S+@\S+\.\S+$/.test(v('email')))return bad('email','Please enter a valid email address.');
+  if(!$('ok').checked)return bad('ok','Please tick the box so we can contact you.');
+  const b=$('send');b.disabled=true;b.textContent='Sending…';
+  try{
+    if(API_URL)await post({type:'lead',consent:true,name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),role:v('role'),interested:$('want').checked,website:v('website')});
+    S.lead=true;keep();thanks();$('sentH').focus();
+  }catch(x){$('msg').textContent='That did not go through. Please try again, or write to '+C.contact+'.'}
+  b.disabled=false;b.textContent='Submit My Details';
+};
+show();
+}
+</script>
+</body>
+</html>
