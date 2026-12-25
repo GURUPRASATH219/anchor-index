@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neuro-Aligned Anchor Index</title>
+<title>7-Min Neuro-Aligned Leadership Mirror</title>
 <script>
 // PASTE YOUR GOOGLE LINK BETWEEN THE QUOTES BELOW (it ends in /exec).
 // If it is empty, the page runs in preview mode and saves nothing.
 const API_URL = 'https://script.google.com/macros/s/AKfycbxT-WaXC-g8B7_eQC9uLqEXFr_B_pdRpk0vP-Dy2ZteZHpO36msiDqx-8JUsJbkil7T/exec';
 </script>
-<meta name="claude:search" content="A 30-question leadership self-assessment. A leader enters contact details, then rates one behaviour per screen while an anchor sinks towards the seabed. The team shares the result later. No score is shown on the page. Similar to an online quiz or leadership survey.">
-<meta name="description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
-<meta property="og:title" content="Neuro-Aligned Anchor Index">
-<meta property="og:description" content="How steady is your leadership under pressure? 30 questions, about 5 minutes.">
+<meta name="description" content="A 30-item self-reflection diagnostic for middle managers and leaders.">
+<meta property="og:title" content="7-Min Neuro-Aligned Leadership Mirror">
+<meta property="og:description" content="A 30-item self-reflection diagnostic for middle managers and leaders.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--ink:#171c3d;--soft:#575c7c;--line:#dcdde8;--sea:#2b3fae;--deep:#1e2d85;--sky:#fbe3da;--red:#ff7d61;--bg:#fff}
@@ -25,49 +24,87 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .go{background:var(--sea);color:#fff;border:0;border-radius:99px;font-weight:500;padding:14px 30px;min-height:52px}.go:hover{background:var(--deep)}.go:disabled{opacity:.6}
 .txt{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
 .note{color:var(--soft);font-size:14px}
-#app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100vh;min-height:100svh}
-#scene{position:sticky;top:0;height:100vh;height:100svh;background:var(--sky);overflow:hidden}#scene svg{display:block;width:100%;height:100%}
-.pane{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:40px clamp(20px,6vw,88px);max-width:760px;width:100%}
-@media(max-width:820px){#app{display:flex;flex-direction:column}#scene{order:-1;position:relative;height:27vh;min-height:170px;flex:none}.pane{justify-content:flex-start;padding:26px 20px 36px;gap:18px;margin:0 auto}}
+#app>section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:24px;width:100%;max-width:1120px;margin:0 auto;padding:40px clamp(20px,5vw,56px)}
+h1:focus,h2:focus{outline:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="app">
 <style>
-#intro h1{font-size:clamp(38px,5.4vw,64px)}.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}#intro .lead{font-size:18px;line-height:1.45;max-width:30em}
-#intro .name{font-weight:500;color:var(--sea)}#ask h2{font-weight:400;font-size:clamp(23px,2.8vw,33px);line-height:1.22;letter-spacing:-.01em;min-height:4.9em;outline:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#opts{display:grid;gap:0;border-top:1px solid var(--line)!important;border:0;padding:0;margin:0}
-#opts button{display:flex;gap:16px;align-items:center;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:0 14px;min-height:56px;transition:background .15s}
-#opts button b{width:1em;font-weight:400;color:var(--sea)}#opts button[aria-pressed=true] b{color:#fff}@media(hover:hover){#opts button:not([aria-pressed=true]):hover{background:#fdf1ec}}#opts button[aria-pressed=true]{background:var(--sea);color:#fff}
-@media(max-width:820px){#app:has(#intro[hidden]) #scene{height:17vh;min-height:112px}#ask{padding-block:8px 16px;gap:10px}#ask h2{font-size:22px;min-height:6.1em}#opts button{min-height:46px}}
+#app>#intro{max-width:none;padding:0;gap:0;justify-content:flex-start}
+#intro>div{width:100%;padding-inline:max(clamp(20px,5vw,56px),calc((100% - 1008px)/2))}
+.hero{background:var(--sky);padding-block:clamp(36px,8vh,84px) clamp(28px,6vh,60px)}
+#intro h1{font-size:clamp(36px,5.2vw,62px);max-width:15em}
+.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}.hero .sub{margin-top:18px}
+.how{display:grid;gap:26px;padding-block:clamp(26px,5vh,48px)}.how h2{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:8px}.how p{max-width:46em}
+.scale{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line)}
+.scale li{padding:12px 0;display:grid}.scale b{font-weight:400;font-size:26px;line-height:1.2;color:var(--sea)}
+#ask .top,#rev .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bar{position:fixed;inset:0 0 auto 0;height:6px;background:#eceef8}#bar i{display:block;height:100%;background:var(--sea);transition:width .3s}
+#app>#ask{justify-content:space-between;padding-block:34px 44px}
+#ask h2{font-weight:400;font-size:clamp(25px,3.9vw,46px);line-height:1.2;letter-spacing:-.015em}
+#ask .mid{display:grid;gap:18px}
+#opts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#opts button{display:grid;gap:2px;justify-items:start;text-align:left;background:#fff;border:1px solid #b9bdd6;border-radius:12px;padding:16px 18px;min-height:96px;transition:background .15s}
+#opts b{font-weight:400;font-size:28px;line-height:1.15;color:var(--sea)}
+@media(hover:hover){#opts button:not([aria-pressed=true]):hover{background:#fdf1ec}}
+#opts button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}#opts button[aria-pressed=true] b{color:#fff}
+#app>#rev{justify-content:flex-start;gap:16px;padding-block:30px 40px}
+#rev h2{font-size:clamp(30px,3.6vw,42px)}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:16px;line-height:1.4}.row>span:first-child{color:var(--sea)}
+#list{border-bottom:1px solid var(--line)}
+.pts{display:flex;gap:6px}.pts label{display:block;position:relative;cursor:pointer}.pts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.pts span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #b9bdd6}.pts input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}.pts input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+@media(hover:hover){.pts input:not(:checked)+span:hover{background:#fdf1ec}}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:700px){
+.scale{grid-template-columns:1fr;border-bottom:0}.scale li{grid-template-columns:1.6em 1fr;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.scale b{font-size:20px}
+#app>#ask{padding-block:22px 24px;gap:16px}#opts{grid-template-columns:1fr;gap:8px}#opts button{grid-template-columns:1.6em 1fr;align-items:center;min-height:52px;padding:8px 16px}#opts b{font-size:20px}
+.row{grid-template-columns:2em minmax(0,1fr);padding:14px 0}.pts{grid-column:1/-1;justify-content:space-between}.pts span{width:48px;height:48px}
+}
 </style>
-<section class="pane" id="intro">
-  <p class="name">Neuro-Aligned Anchor Index</p>
-  <h1>How Steady Is Your Leadership Under Pressure?</h1>
-  <h2 class="sub">30 Questions. 5 Minutes. An Honest Look At How You Lead.</h2>
-  <p class="lead">Rate 30 everyday leadership behaviours based on the past 30 days. There are no right or wrong answers.</p>
-  <div><button class="go" id="start">Get Started</button></div>
-  <p id="closed" hidden>Please check the link with the person who sent it, or write to <span class="contact"></span>.</p>
-  <p class="note">Your result is not shown on this page. Our team will share it with you. Your details and answers are sent to us only when you finish all 30 questions.</p>
-  <p class="note">From <span class="brand"></span></p>
+<section id="intro">
+  <div class="hero">
+    <h1>7-Min Neuro-Aligned Leadership Mirror</h1>
+    <h2 class="sub">A 30-Item Self-Reflection Diagnostic For Middle Managers And Leaders</h2>
+  </div>
+  <div class="how">
+    <div><h2>Participant Instructions</h2>
+    <p>Please indicate how frequently you demonstrate each behaviour in your current leadership role. Consider your actual behaviour over the past three months. There are no right or wrong answers. Respond honestly, based on what you typically do rather than what you would ideally like to do.</p></div>
+    <div><h2>Response Scale</h2>
+    <ol class="scale" id="scale"></ol>
+    <p>Please select one response for every statement.</p></div>
+    <div><button class="go" id="start">Get Started</button>
+    <p id="closed" hidden style="margin-top:14px">Please check the link with the person who sent it, or write to <span class="contact"></span>.</p></div>
+    <p class="note">Your result is not shown on this page. Our team will share it with you. Your details and answers are sent to us only when you press Submit.<br>From <span class="brand"></span></p>
+  </div>
 </section>
-<section class="pane" id="ask" hidden>
+<section id="ask" hidden>
+  <div id="bar" aria-hidden="true"><i></i></div>
   <div class="top"><button class="txt" id="back">Back</button><span id="count" class="note" aria-live="polite"></span></div>
-  <h2 id="q" tabindex="-1"></h2>
-  <p class="note">Over the past 30 days, how often have you done this?</p>
+  <div class="mid"><h2 id="q" tabindex="-1"></h2>
+  <p class="note">Over the past three months, how often have you done this?</p></div>
   <div id="opts" role="group" aria-labelledby="q"></div>
 </section>
+<section id="rev" hidden>
+  <div class="top"><button class="txt" id="back2">Back</button><span id="page" class="note" aria-live="polite"></span></div>
+  <h2 id="revH" tabindex="-1">Review Your Responses</h2>
+  <p>Check your responses and change any you like. Nothing is sent until you press Submit.</p>
+  <p class="note" id="key"></p>
+  <div id="list"></div>
+  <div class="acts"><button class="txt" id="prev">Previous 15 Statements</button><button class="go" id="next"></button></div>
+</section>
 <style>
-#info h2:not(.sub),#end h2:not(.sub){font-size:clamp(32px,4vw,48px);outline:0}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}form>.all{grid-column:1/-1}label{display:grid;gap:5px;font-weight:500;align-content:start}
-input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;border-radius:8px;padding:0 14px;background:#fff}
-.ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}.ck input{width:22px;height:22px;accent-color:var(--sea);margin:1px 0 0}
+#app>#info{max-width:800px}
+#info h2:not(.sub),#end h2:not(.sub){font-size:clamp(32px,4vw,48px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}form>.all{grid-column:1/-1}form label{display:grid;gap:5px;font-weight:500;align-content:start}
+form input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;border-radius:8px;padding:0 14px;background:#fff}
+form .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}.ck input{width:22px;height:22px;accent-color:var(--sea);margin:1px 0 0}
 .hp{position:absolute;left:-9999px}#msg{color:#b3261e;font-weight:500}#msg:empty{display:none}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pane" id="info" hidden>
+<section id="info" hidden>
   <div>
     <button class="txt" id="back0" type="button">Back</button>
     <h2 id="infoH" tabindex="-1">Before You Begin</h2>
@@ -86,14 +123,13 @@ input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;b
     <p class="note" style="margin-top:20px">Questions, or want your details removed? Write to <span class="contact"></span>.</p>
   </div>
 </section>
-<section class="pane" id="end" hidden>
+<section id="end" hidden>
   <h2 id="endH" tabindex="-1"></h2>
   <h2 class="sub" id="endP"></h2>
   <div id="retry" hidden><button class="go" id="send">Try Again</button></div>
   <div id="more" hidden><p style="margin-bottom:16px">Would you like your leadership team to take this too?</p><button class="go" id="want">I Want This For My Company</button><p id="wantMsg" role="status"></p></div>
   <div><button class="txt" id="again" hidden>Start Again</button></div>
 </section>
-<div id="scene" aria-hidden="true"><svg id="sea"></svg></div>
 </main>
 
 <script>
@@ -139,7 +175,7 @@ const CONFIG = {
 </script>
 <script>
 {
-const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anchor_index_v2',FIELDS=['name','role','company','email','phone'];
+const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anchor_index_v3',FIELDS=['name','role','company','email','phone'];
 const SCALE=['Rarely','Occasionally','Sometimes','Often','Consistently'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
@@ -161,40 +197,31 @@ if(API_URL)fetch(API_URL+(code?'?org='+encodeURIComponent(code):'')).then(r=>r.j
   ready();
 }).catch(ready);
 
-/* ---- the sea: the anchor sinks with progress; the sea calms on the last page ---- */
-const svg=$('sea'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,amp=16,dep=.12,tAmp=16,tDep=.12,ph=0;
-svg.innerHTML='<rect id="s1" fill="#fbe3da"/><circle id="sun" fill="#fff"/><path id="w2" fill="#8d9be6"/><g id="boat"><path d="M-52-14H52L38 14H-36Z" fill="#ff7d61"/><path d="M-20-14V-36H14V-14Z" fill="#fff"/><path d="M-12-30h8v8h-8zM0-30h8v8H0z" fill="#2b3fae"/></g><path id="w1" fill="#2b3fae"/><path id="bed" fill="#1e2d85"/><path id="ch" stroke="#fff" stroke-width="1.8" fill="none"/><g id="an" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cy="8" r="7" stroke-width="4"/><path d="M0 17V74M-17 29H17M-32 48C-29 67-15 74 0 74S29 67 32 48M-40 57L-32 46L-22 54M40 57L32 46L22 54"/></g>';
-const wave=(y,a,p,l)=>{let d='M0 '+H;for(let x=0;x<=W+12;x+=12)d+='L'+x+' '+(y+a*Math.sin(x/l+p)+a*.35*Math.sin(x/l*2.3+p*1.4)).toFixed(1);return d+'L'+(W+12)+' '+H+'Z'};
-const set=(i,o)=>{for(const k in o)$(i).setAttribute(k,o[k])};
-function draw(){
-  if(!W)return;
-  const y=H*(H<330?.36:.3),k=Math.min(1,Math.max(.55,H/620)),a=amp*k,cx=W/2,l=Math.max(60,W/9),f=x=>y+a*Math.sin(x/l+ph)+a*.35*Math.sin(x/l*2.3+ph*1.4);
-  const by=f(cx),r=Math.atan2(f(cx+40)-f(cx-40),80)*57.3*.8,top=by+6*k,floor=H-Math.max(16,H*.07),ay=top+(floor-72*k-top)*dep;
-  set('s1',{width:W,height:H});set('sun',{cx:W*.8,cy:y*.42,r:26*k});
-  set('w2',{d:wave(y-10*k,a*.9,-ph*.7+2,l*1.2)});set('w1',{d:wave(y,a,ph,l)});
-  set('boat',{transform:`translate(${cx} ${by-8*k}) rotate(${r}) scale(${k})`});
-  set('bed',{d:`M0 ${H}V${floor}Q${W*.25} ${floor-14*k} ${W*.5} ${floor}T${W} ${floor-4}V${H}Z`});
-  set('ch',{d:`M${cx} ${top}V${Math.max(top,ay)}`});set('an',{transform:`translate(${cx} ${ay}) scale(${k})`});
-}
-const ro=new ResizeObserver(()=>{W=svg.clientWidth;H=svg.clientHeight;draw()});ro.observe(svg);
-function tick(){amp+=(tAmp-amp)*.04;dep+=(tDep-dep)*.07;ph+=.018;if(scrollY<H||innerWidth>820)draw();requestAnimationFrame(tick)}
-const aim=(a,d)=>{tAmp=a;tDep=d;if(still){amp=a;dep=d;draw()}};
-if(!still)tick();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- questions ---- */
+$('scale').innerHTML=SCALE.map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('');$('key').textContent=SCALE.map((s,i)=>(i+1)+' '+s).join('  ·  ');
 $('opts').innerHTML=SCALE.map((s,i)=>`<button type="button" data-v="${i+1}"><b>${i+1}</b>${s}</button>`).join('');
 let lock=false;
 function show(focus){
-  const done=S.i>=N;
-  $('intro').hidden=S.i>-2;$('info').hidden=S.i!==-1;$('ask').hidden=S.i<0||done;$('end').hidden=!done;
+  const done=S.i>=N+2,rev=S.i>=N&&!done; // N and N+1 are the two review pages
+  $('intro').hidden=S.i>-2;$('info').hidden=S.i!==-1;$('ask').hidden=S.i<0||S.i>=N;$('rev').hidden=!rev;$('end').hidden=!done;
   if(done)return finish(focus);
-  aim(16,.12+.88*Math.max(0,S.i)/N);
+  if(rev)return review(focus);
   if(S.i<0){if(focus){scrollTo(0,0);$(S.i===-1?'infoH':'start').focus({preventScroll:true})}return}
-  $('q').textContent=C.questions[S.i];$('count').textContent=`Question ${S.i+1} of ${N}`;
+  $('q').textContent=C.questions[S.i];$('count').textContent=`Question ${S.i+1} of ${N}`;$('bar').firstChild.style.width=(S.i+1)/N*100+'%';
   $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.a[S.i]==b.dataset.v));
   if(focus){scrollTo(0,0);$('q').focus({preventScroll:true})}
 }
+function review(focus){
+  const p=S.i-N,from=p*15;
+  $('page').textContent=`Statements ${from+1} to ${from+15} of ${N}`;$('prev').hidden=!p;$('next').textContent=p?'Submit':'Next 15 Statements';
+  $('list').innerHTML=C.questions.slice(from,from+15).map((q,k)=>{const i=from+k;return `<div class="row"><span>${i+1}</span><span id="s${i}">${esc(q)}</span><div class="pts" role="radiogroup" aria-labelledby="s${i}">${SCALE.map((s,v)=>`<label><input type="radio" name="r${i}" value="${v+1}" aria-label="${v+1} ${s}"${S.a[i]===v+1?' checked':''}><span>${v+1}</span></label>`).join('')}</div></div>`}).join('');
+  if(focus){scrollTo(0,0);$('revH').focus({preventScroll:true})}
+}
+$('list').onchange=e=>{S.a[+e.target.name.slice(1)]=+e.target.value;keep()};
+const go=n=>{S.i+=n;keep();show(true)};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);$('back2').onclick=()=>go(-1);
 function pick(v){
   if(lock)return;lock=true;S.a[S.i]=v;keep();
   $('opts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',v==b.dataset.v));
@@ -206,7 +233,7 @@ $('back').onclick=()=>{if(lock)return;S.i--;keep();show(true)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.v)};
 addEventListener('keydown',e=>{if(S.i>=0&&S.i<N&&/^[1-5]$/.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)pick(+e.key)});
 
-/* ---- details, kept in this tab until the last question is answered ---- */
+/* ---- details, kept in this tab until Submit is pressed ---- */
 FIELDS.forEach(k=>{$(k).value=S.d[k]||'';$(k).addEventListener('input',()=>{S.d[k]=$(k).value;keep()})});
 $('ok').checked=!!S.d.ok;$('ok').onchange=()=>{S.d.ok=$('ok').checked;keep()};
 $('f').onsubmit=e=>{
@@ -228,7 +255,7 @@ function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('
 const thanks=()=>API_URL?say('Thank You','Our Team Will Contact You With Your Result',false,true):say('Preview Mode','Nothing Was Sent',false,true);
 let busy=false;
 async function finish(focus){
-  aim(4,1);if(focus)scrollTo(0,0);
+  if(focus)scrollTo(0,0);
   if(S.saved)thanks();
   else if(!busy){
     busy=true;say('Saving Your Answers','This Takes A Few Seconds');
