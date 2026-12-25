@@ -149,7 +149,7 @@ function view(){
     <h3>Scores By Pillar And Dimension</h3>${pillars(p.d,p.answers)}
     <h3>Lowest-Scoring Behaviours</h3>${low.map(x=>item(x,'bad')).join('')}
     <div class="qs"><h3>Question By Question</h3>${D.dims.map((n,i)=>`<h4>${esc(n)}</h4>`+q.slice(i*5,i*5+5).map(x=>item(x,'')).join('')).join('')}</div>
-    <p class="note" style="margin-top:28px">Self-rated over the past 30 days. This is a reflection on habits. It does not measure brain activity or diagnose anything.<br>From ${esc(D.brand)}, ${esc(D.contact)}</p>`;
+    <p class="note" style="margin-top:28px">Self-rated over the past three months. This is a reflection on habits. It does not measure brain activity or diagnose anything.<br>From ${esc(D.brand)}, ${esc(D.contact)}</p>`;
 }
 $('view').onclick=e=>{if(e.target.closest('[data-print]'))print()};
 
