@@ -26,7 +26,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .note{color:var(--soft);font-size:14px}
 @property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
 #dial{position:fixed;inset:0;--a:0deg;transition:--a .55s cubic-bezier(.3,.7,.2,1),opacity .4s;background:conic-gradient(from 270deg at 50% 100%,#fdeee7 0deg,#e3e7fb 150deg,#d9dffa 180deg,transparent 180deg);-webkit-mask:conic-gradient(from 270deg at 50% 100%,#000 var(--a),transparent calc(var(--a) + .4deg));mask:conic-gradient(from 270deg at 50% 100%,#000 var(--a),transparent calc(var(--a) + .4deg))}
-#brain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .5s}.hero #brain{position:absolute}
+#brain{position:absolute;inset:0;width:100%;height:100vh;height:100svh;pointer-events:none;transition:opacity .5s}.hero #brain{height:100%}
 .off{opacity:0}
 #app>section{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:24px;width:100%;max-width:1120px;margin:0 auto;padding:40px clamp(20px,5vw,56px)}
 h1:focus,h2:focus{outline:0}
@@ -41,14 +41,14 @@ h1:focus,h2:focus{outline:0}
 #intro>div{width:100%;padding-inline:max(clamp(20px,5vw,56px),calc((100% - 1008px)/2))}
 .hero{position:relative;overflow:hidden;background:var(--sky);padding-block:clamp(36px,8vh,84px) clamp(28px,6vh,60px)}
 #intro h1{font-size:clamp(36px,5.2vw,62px);max-width:15em}
-.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}.hero .sub{margin-top:18px}.hero h1,.hero h2{position:relative;z-index:1}.g{display:block;width:44px;height:25px;fill:none;stroke-width:3.5;stroke:#d5d9ee}.g .v{stroke:var(--sea)}
+.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}.hero .sub{margin-top:18px}@media(min-width:701px){.hero h1,.hero h2{max-width:min(730px,60vw)!important}#ask .mid{max-width:min(680px,58vw)}#info>div{max-width:min(600px,58vw)}#end>*{max-width:52vw}}.g{display:block;width:44px;height:25px;fill:none;stroke-width:3.5;stroke:#d5d9ee}.g .v{stroke:var(--sea)}
 .how{display:grid;gap:26px;padding-block:clamp(26px,5vh,48px)}.how h2{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:8px}.how p{max-width:46em}
 .scale{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line)}
 .scale li{padding:14px 0;display:grid;gap:8px}
 #ask .top,#rev .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #bar{position:fixed;inset:0 0 auto 0;height:6px;background:#eceef8}#bar i{display:block;height:100%;background:var(--sea);transition:width .3s}
 #app>#ask{justify-content:space-between;padding-block:34px 44px}
-#ask h2{font-weight:400;font-size:clamp(25px,3.9vw,46px);line-height:1.2;letter-spacing:-.015em}
+#ask h2{font-weight:400;font-size:clamp(25px,3.3vw,42px);line-height:1.2;letter-spacing:-.015em}
 #ask .mid{display:grid;gap:18px}
 #opts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 #opts button{display:grid;gap:10px;align-content:center;justify-items:start;text-align:left;background:#ffffffd9;border:1px solid #b9bdd6;border-radius:12px;padding:16px 18px;min-height:96px;transition:background .25s,border-color .25s,color .25s}
@@ -64,6 +64,7 @@ h1:focus,h2:focus{outline:0}
 .acts{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:900px){.head{display:none}.row{grid-template-columns:2em minmax(0,1fr);padding:14px 0}.pts,.now{grid-column:2}.now{display:block;color:var(--sea);font-weight:500}.pts{justify-items:start;max-width:420px}.pts span{width:44px;height:44px}}
 @media(max-width:700px){
+.hero{padding-top:138px}#app>#info{justify-content:flex-start}
 .scale{grid-template-columns:1fr;border-bottom:0}.scale li{grid-template-columns:56px 1fr;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.g{width:36px;height:21px}
 #app>#ask{padding-block:22px 24px;gap:16px}#opts{grid-template-columns:1fr;gap:8px}#opts button{grid-template-columns:48px 1fr;align-items:center;min-height:52px;padding:8px 16px}
 }
@@ -99,7 +100,6 @@ h1:focus,h2:focus{outline:0}
   <div class="acts"><button class="txt" id="prev">Previous 15 Statements</button><button class="go" id="next"></button></div>
 </section>
 <style>
-#app>#info{max-width:800px}
 #info h2:not(.sub),#end h2:not(.sub){font-size:clamp(32px,4vw,48px)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}form>.all{grid-column:1/-1}form label{display:grid;gap:5px;font-weight:500;align-content:start}
 form input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid #8b8fae;border-radius:8px;padding:0 14px;background:#fff}
@@ -213,21 +213,23 @@ const brain=(()=>{
   for(let k=0;k<6000&&N0.length<150;k++){const x=26+rnd()*342,y=16+rnd()*250;if((g.isPointInPath(P[0],x,y)||g.isPointInPath(P[1],x,y))&&N0.every(n=>(n.x-x)**2+(n.y-y)**2>330))N0.push({x,y,r:1.1+rnd()*1.5,p:rnd()*6.3})}
   const L=[];N0.forEach((a,i)=>N0.map((b,j)=>[(a.x-b.x)**2+(a.y-b.y)**2,j]).sort((x,y)=>x[0]-y[0]).slice(1,4).forEach(([d,j])=>{if(j>i||!L.some(l=>l[0]===j&&l[1]===i))L.push([i,j,rnd()])}));
   const order=N0.map((n,i)=>[Math.hypot(n.x-196,n.y-150)+rnd()*60,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),rank=[];order.forEach((n,i)=>rank[n]=i/order.length);
-  let W=0,H=0,D=1,lit=0,to=0,wave=-1,power=0,t=0,cx=0,cy=0,k=1,dim=1;
+  let W=0,H=0,D=1,lit=0,to=0,wave=-1,power=0,t=0,cx=0,cy=0,k=1,dim=1,z=1;
   function size(){
     const r=cv.getBoundingClientRect(),hero=cv.parentNode.className==='hero',m=innerWidth<=700;if(!r.width)return;
     D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;
-    k=hero?Math.min(H*(m?.8:.94)/300,W*(m?.9:.42)/340):Math.min(W*(m?1.12:.62)/340,H*(m?.56:.78)/300);
-    cx=W*(hero?(m?.78:.77):m?.5:S.i>=0&&S.i<N?.68:.73);cy=H*(hero?.5:m?.4:.47);dim=hero?(m?.7:1):m?.45:S.i===-1?.5:.7;draw();
+    // The brain always sits in its own clear space, never behind words
+    const p=m?(hero?[.32,82,74,.9]:S.i===-1?[.2,W-58,62,.9]:S.i<N?[.19,W*.41,44,1]:[H<640?.2:Math.min(.44,H/1750),H<640?54:90,H<640?54:H*.14,.8])
+      :hero?[Math.min(H*.94/300,W*.3/340),W*.8,H*.5,.85]:S.i>N?[Math.min(W*(W<1000?.32:.4)/340,H*.7/300),W*(W<1000?.8:.75),H*.48,.6]:[Math.min(W*.29/340,H*.62/300),W*.805,H*.42,.6];
+    [k,cx,cy,dim]=p;z=Math.max(1,.55/k);draw();
   }
   function draw(){
     g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.translate(cx-196*k,cy-160*k);g.scale(k,k);g.lineCap='round';
     const X=n=>n.x+Math.sin(t*.7+n.p)*1.6,Y=n=>n.y+Math.cos(t*.6+n.p*2)*1.6,glow=n=>wave<0?0:Math.max(0,1-Math.abs(Math.hypot(n.x-196,n.y-304)-wave)/46)*power;
-    g.strokeStyle='#2b3fae';g.globalAlpha=.15*dim;g.lineWidth=1.5;P.forEach((p,i)=>{g.globalAlpha=(i<3?.2:.12)*dim;g.stroke(p)});
+    g.strokeStyle='#2b3fae';g.globalAlpha=.15*dim;g.lineWidth=1.5*z;P.forEach((p,i)=>{g.globalAlpha=(i<3?.2:.12)*dim;g.stroke(p)});
     L.forEach(([i,j,q])=>{const a=N0[i],b=N0[j],on=rank[i]<lit&&rank[j]<lit,w=(glow(a)+glow(b))/2;
-      g.globalAlpha=((on?.2:.09)+w*.5)*dim;g.lineWidth=.7+w;g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();
+      g.globalAlpha=((on?.2:.09)+w*.5)*dim;g.lineWidth=(.7+w)*z;g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();
       const u=(t*.16+q*9)%9;if(u<1){g.globalAlpha=.55*Math.sin(u*3.14)*dim;g.fillStyle='#ff7d61';g.beginPath();g.arc(X(a)+(X(b)-X(a))*u,Y(a)+(Y(b)-Y(a))*u,1.5,0,7);g.fill()}});
-    g.fillStyle='#2b3fae';N0.forEach((n,i)=>{const w=glow(n);g.globalAlpha=Math.min(.9,(rank[i]<lit?.42:.17)+w*.5)*dim;g.beginPath();g.arc(X(n),Y(n),n.r+w*1.4,0,7);g.fill()});
+    g.fillStyle='#2b3fae';N0.forEach((n,i)=>{const w=glow(n);g.globalAlpha=Math.min(.9,(rank[i]<lit?.42:.17)+w*.5)*dim;g.beginPath();g.arc(X(n),Y(n),(n.r+w*1.4)*z,0,7);g.fill()});
     g.globalAlpha=1;
   }
   let last=0;
