@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Anchor Index Results</title>
+<title>Leadership Mirror Results</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--ink:#171c3d;--soft:#575c7c;--line:#dcdde8;--sea:#2b3fae;--deep:#1e2d85;--mid:#8d9be6;--sky:#fbe3da;--red:#ff7d61;--pale:#f3f4fb}
@@ -26,25 +26,36 @@ aside{border-right:1px solid var(--line);padding:18px;height:calc(100vh - 66px);
 #list{list-style:none}#list button,#all{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 10px}
 #list b,#all b{font-weight:600;overflow-wrap:anywhere}#list .n{font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}#list span:nth-child(3){grid-column:1/-1}
 #list button:hover,#all:hover{background:#fdf1ec}#list button[aria-current=true],#all[aria-current=true]{background:var(--pale)}.tag{color:#b3401f;font-weight:500}
-main{padding:0 0 60px}.in{max-width:920px;margin:0 auto;padding:28px 32px}
-#scene{height:190px;background:var(--sky);overflow:hidden}#scene svg{display:block;width:100%;height:100%}
-.who{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;align-items:flex-start}.who h1{font-size:40px;overflow-wrap:anywhere}.who h1:focus{outline:0}
-.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 48px;margin-top:30px;align-items:end}.num{font-size:96px;font-weight:300;line-height:.9;letter-spacing:-.05em;color:var(--sea)}.num small{font-size:18px;letter-spacing:0;color:var(--soft)}.top h2{font-size:34px;color:var(--sea)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.d{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 84px;gap:2px 18px;align-items:center;padding:7px 10px}.d.p{background:var(--pale);font-weight:600;margin-top:10px}.d.s{color:var(--soft);font-size:15px}.d.s span:first-child{padding-left:18px}
-.d i{display:block;height:11px;background:#e6e8f4;border-radius:9px;overflow:hidden}.d i u{display:block;height:100%;background:var(--mid)}.d.p i u{background:var(--sea)}.d.low i u{background:var(--red)}.d b{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.d em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--soft)}
-.q{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;padding:8px 10px;border-bottom:1px solid var(--line)}.q b{font-weight:500}.q.bad b{color:#b3401f;font-weight:600}h4{margin:18px 0 0;padding:8px 10px;background:var(--pale);font-weight:600;font-size:16px}
-.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.k div{background:var(--pale);padding:16px;border-radius:10px}.k b{display:block;font-size:38px;font-weight:300;color:var(--sea);line-height:1.1}
-@media screen and (max-width:820px){#cols{display:block}aside{height:auto;position:static;border:0}#cols.open aside{display:none}#cols:not(.open) main{display:none}.in{padding:22px 18px}.top,.two{grid-template-columns:minmax(0,1fr)}.num{font-size:76px}.d{grid-template-columns:minmax(0,1fr) 84px}.d i{grid-column:1/-1;grid-row:2}.q{grid-template-columns:minmax(0,1fr) 104px}#scene{height:130px}.k div{padding:12px}.k b{font-size:30px}}
+main{padding:22px 24px 60px;background:#fafaff}
+.tabs{max-width:880px;margin:0 auto 14px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}.tabs .go{margin-left:auto}
+.tab{border:1px solid #b9bdd6;background:#fff;border-radius:99px;min-height:44px;padding:0 18px}.tab[aria-pressed=true]{background:var(--pale);border-color:var(--sea);color:var(--sea);font-weight:600}
+.info{max-width:880px;margin:0 auto 14px;overflow-wrap:anywhere}
+.sheet{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--sky);padding:32px 40px 28px}.hero>div{max-width:72%}.hero .eb{color:var(--sea);font-weight:600;font-size:14px;margin-bottom:8px}.hero h1{font-size:38px;overflow-wrap:anywhere;text-wrap:balance}.hero h1:focus{outline:0}.hero .sub{margin-top:10px;font-size:15px;color:#3c4164}.hero .sub b{color:var(--ink);font-weight:600}
+.br{position:absolute;right:34px;top:50%;transform:translateY(-50%);height:80%;max-width:26%}
+.body{padding:22px 40px 26px;flex:1}.body h2{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.3;margin:26px 0 10px}.lead{color:var(--soft);font-size:15px}.lead b{color:var(--ink);font-weight:600}
+.who{display:grid;grid-template-columns:auto minmax(0,1.5fr) auto minmax(0,1fr);border-top:1px solid var(--line)}.who>*{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);margin:0;overflow-wrap:anywhere}.who dt{color:var(--soft)}.who dd{font-weight:500}
+.score{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center;background:var(--pale);border-radius:12px;padding:18px 24px;margin-top:14px}.score h3{margin:2px 0 8px;font-size:25px;font-weight:400;color:var(--sea);letter-spacing:-.01em;line-height:1.2}
+.dial{position:relative;text-align:center}.dial svg{display:block;width:100%}.dial div{position:absolute;left:0;right:0;bottom:-3px}.num{font-size:50px;font-weight:300;line-height:1;letter-spacing:-.03em;color:var(--ink)}.dial p{font-size:13px;color:var(--soft)}
+table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--soft);text-align:left;padding:6px 12px 6px 0;border-bottom:1.5px solid var(--sea)}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}td:first-child{font-weight:500}td small{font-size:14px;font-weight:400;color:var(--soft)}td.v,th.v{text-align:center;width:104px;font-variant-numeric:tabular-nums}td.v{font-weight:600}td.b,th.b{width:36%;padding-right:0}td.t{width:160px;white-space:nowrap}
+.sub1 td:first-child{padding-left:18px;font-weight:400}
+.bar{display:block;height:9px;background:#e4e7f5;border-radius:9px;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mid),var(--sea))}
+.focus{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 20px}.focus .num{font-size:21px;font-weight:500}.focus p+p,.cue+p{margin-top:6px}b,strong{font-weight:600}
+.cue{background:#fdf1ec;border-radius:12px;padding:15px 20px}
+.more{border:1px solid var(--sea);border-radius:12px;padding:18px 22px;margin-top:24px}.more h2{margin:0 0 6px;color:var(--sea)}.more ul{margin:8px 0 10px;padding-left:20px}.more a{color:var(--sea)}
+.foot{display:flex;justify-content:space-between;gap:16px;margin:0 40px;padding:12px 0 16px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+.k{display:grid;grid-template-columns:repeat(2,auto);gap:4px 34px;justify-content:start}.k b{display:block;font-size:36px;font-weight:300;color:var(--sea);line-height:1.1}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}.q b{font-weight:500}.q.bad b{color:#b3401f;font-weight:600}h4{margin:18px 0 0;padding:8px 12px;background:var(--pale);border-radius:8px;font-weight:600;font-size:16px}
+@media screen and (max-width:820px){#cols{display:block}aside{height:auto;position:static;border:0}#cols.open aside{display:none}#cols:not(.open) main{display:none}main{padding:10px 12px 40px}.hero{padding:24px 20px}.hero>div{max-width:none}.hero h1{font-size:30px}.br{position:static;transform:none;display:block;height:70px;max-width:none;margin-bottom:12px}.body{padding:18px 20px}.foot{margin:0 20px;flex-wrap:wrap}.who{grid-template-columns:auto minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr);padding:18px 20px}.dial{max-width:230px;width:100%;margin:0 auto}.focus{grid-template-columns:78px minmax(0,1fr);padding:14px}.focus .dial{align-self:start}td.v,th.v{width:62px}td.b,th.b{width:28%}td.t{width:96px;white-space:normal}td small{display:block}.q{grid-template-columns:minmax(0,1fr) 104px}.tabs .go{margin-left:0}}
 @media screen and (min-width:821px){#back{display:none}}
-@page{size:A4;margin:11mm}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,aside,.act,#back{display:none!important}#cols{display:block}main{padding:0}.in{padding:12px 0 0;max-width:none}#scene{height:118px}body{font-size:12px;line-height:1.4}.note,.d em,.d.s{font-size:11px}.who h1{font-size:30px}.num{font-size:62px}.top{margin-top:14px}.top h2{font-size:25px}h3{font-size:14px;margin:15px 0 5px;break-after:avoid}h4{font-size:12.5px;margin-top:9px;padding:4px 8px;break-after:avoid}.d{padding:3px 8px}.d.p{margin-top:5px}.d i{height:8px}.q{padding:3.5px 8px}.d,.q{break-inside:avoid}.qs{break-before:page}.qs h3{margin-top:0}}
+@page{size:A4;margin:0}@page more{size:A4;margin:9mm 0}@page more:first{margin:0 0 8mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,aside,.act,#back{display:none!important}#cols{display:block}main{padding:0;background:#fff}.sheet{border:0;border-radius:0;max-width:none}.basic{height:296mm}.full{page:more;display:block}body{font-size:13px;line-height:1.42}.hero{padding:22px 44px 20px}.hero h1{font-size:28px}.hero .eb{font-size:12.5px;margin-bottom:5px}.hero .sub{font-size:13px;margin-top:6px}.br{height:86%;right:44px}.body{padding:14px 44px 8px}.lead{font-size:12.5px}.body h2{font-size:15.5px;margin:17px 0 6px}.who>*{padding:6px 14px 6px 0}.score{grid-template-columns:180px minmax(0,1fr);padding:13px 22px;margin-top:11px}.score h3{font-size:21px;margin:0 0 4px}.num{font-size:40px}.dial p,.note,th,td small{font-size:12px}td{padding:7px 12px 7px 0}.cue{padding:11px 18px}.focus{padding:11px 18px}.more{padding:13px 20px;margin-top:17px}.more h2{margin:0 0 4px}.more ul{margin:5px 0 7px}.foot{margin:0 44px;padding:9px 0 14px;font-size:11.5px}.k b{font-size:28px}.score br{display:none}.k{margin-bottom:8px}.full td{padding:4.5px 10px 4.5px 0}.full td.t{width:130px}.full .q{padding:2.7px 0;font-size:12.5px}.full h4{font-size:12.5px;margin-top:8px;padding:4px 10px;break-after:avoid}.full h2{break-after:avoid;margin:14px 0 5px}.full .qs{break-before:page}.full .qs h2{margin-top:0}tr,.q{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div id="login" hidden>
   <form id="f">
-    <div><p class="note">Neuro-Aligned Anchor Index</p><h1>Admin Login</h1></div>
+    <div><p class="note">7-Minute Neuro-Aligned Leadership Mirror</p><h1>Admin Login</h1></div>
     <label>Admin Key<input id="key" type="password" autocomplete="current-password"></label>
     <label class="ck"><input id="stay" type="checkbox">Keep me logged in on this device</label>
     <p id="err" role="alert"></p>
@@ -53,7 +64,7 @@ main{padding:0 0 60px}.in{max-width:920px;margin:0 auto;padding:28px 32px}
   </form>
 </div>
 <div id="app" hidden>
-  <header><b>Anchor Index Results</b><a id="sheet" target="_blank" rel="noopener">Spreadsheet</a><button class="txt" id="fresh">Refresh</button><button class="txt" id="out">Log Out</button></header>
+  <header><b>Leadership Mirror Results</b><a id="sheet" target="_blank" rel="noopener">Spreadsheet</a><button class="txt" id="fresh">Refresh</button><button class="txt" id="out">Log Out</button></header>
   <div id="cols">
     <aside>
       <input id="find" type="search" placeholder="Search name, company or email" aria-label="Search">
@@ -62,7 +73,7 @@ main{padding:0 0 60px}.in{max-width:920px;margin:0 auto;padding:28px 32px}
       <ul id="list"></ul>
       <p class="note" id="none" hidden></p>
     </aside>
-    <main><button class="txt" id="back" style="margin:8px 14px">Back To The List</button><div id="scene" aria-hidden="true"></div><div class="in" id="view"></div></main>
+    <main><button class="txt" id="back" style="margin:8px 14px">Back To The List</button><div id="view"></div></main>
   </div>
 </div>
 <script>
@@ -117,41 +128,76 @@ const open=id=>{sel=id;list();view();$('cols').classList.add('open');scrollTo(0,
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)};
 $('all').onclick=()=>open(null);$('back').onclick=()=>$('cols').classList.remove('open');
 
-/* ---- the sea: calmer for a higher score ---- */
-function sea(t){
-  const a=2+20*(150-t)/120,f=x=>80+a*Math.sin(x/70)+a*.35*Math.sin(x/30),w=(o,k)=>{let d='M0 260';for(let x=0;x<=1600;x+=10)d+=`L${x} ${(f(x+o)-k).toFixed(1)}`;return d+'L1600 260Z'},y=f(800),r=Math.atan2(f(840)-f(760),80)*46;
-  $('scene').innerHTML=`<svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMid slice"><circle cx="1130" cy="38" r="20" fill="#fff"/><path d="${w(150,9)}" fill="#8d9be6"/><g transform="translate(800 ${y-8}) rotate(${r})"><path d="M-52-14H52L38 14H-36Z" fill="#ff7d61"/><path d="M-20-14V-36H14V-14Z" fill="#fff"/><path d="M-12-30h8v8h-8zM0-30h8v8H0z" fill="#2b3fae"/></g><path d="${w(0,0)}" fill="#2b3fae"/><path d="M0 260V236Q400 222 800 236T1600 232V260Z" fill="#1e2d85"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M800 ${y+6}V166" stroke-width="1.8"/><g transform="translate(800 164)" stroke-width="4.5"><circle cy="8" r="7" stroke-width="4"/><path d="M0 17V74M-17 29H17M-32 48C-29 67-15 74 0 74S29 67 32 48M-40 57L-32 46L-22 54M40 57L32 46L22 54"/></g></g></svg>`;
-}
+/* ---- the light brain from the survey, drawn once ---- */
+const BRAIN=(()=>{
+  const g=document.createElement('canvas').getContext('2d'),P=['M58 192C34 176 26 140 42 116C40 92 60 72 80 68C92 44 124 30 148 34C170 18 206 16 226 26C254 18 288 32 300 50C326 56 346 80 346 102C366 120 368 156 352 174C348 196 326 210 300 210C286 216 262 216 246 212C232 222 212 222 200 220C188 240 156 248 134 238C112 240 96 226 96 210C80 210 64 204 58 192Z','M250 216C276 224 318 216 342 198C356 222 340 256 304 260C274 262 250 244 250 216Z','M206 222C222 240 230 270 230 304C240 310 252 310 260 304C258 284 258 268 262 254','M96 210C120 188 160 184 196 176C228 170 250 156 262 134','M204 22C192 48 210 66 196 92C188 112 196 134 186 154','M300 50C286 64 294 82 278 96C262 106 266 122 262 134','M80 68C96 82 92 102 108 114C122 124 118 146 134 156'],R=P.slice(0,2).map(d=>new Path2D(d)),N=[];
+  let s=7,o='';const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let k=0;k<6000&&N.length<120;k++){const x=26+rnd()*342,y=16+rnd()*250;if(R.some(p=>g.isPointInPath(p,x,y))&&N.every(n=>(n[0]-x)**2+(n[1]-y)**2>420))N.push([x,y])}
+  N.forEach((a,i)=>N.map((b,j)=>[(a[0]-b[0])**2+(a[1]-b[1])**2,j]).sort((x,y)=>x[0]-y[0]).slice(1,4).forEach(([d,j])=>{if(j>i)o+=`M${a.map(Math.round).join(' ')}L${N[j].map(Math.round).join(' ')}`}));
+  return `<svg class="br" viewBox="26 14 344 298" aria-hidden="true" fill="none" stroke="#2b3fae" stroke-linecap="round"><path d="${P.join('')}" stroke-width="1.6" opacity=".26"/><path d="${o}" opacity=".2"/>${N.map((n,i)=>`<circle cx="${n[0]|0}" cy="${n[1]|0}" r="${i%4?2:2.8}" fill="${i%9?'#2b3fae':'#ff7d61'}" stroke="none" opacity=".42"/>`).join('')}</svg>`;
+})();
+
+/* ---- report wording for each dimension, in the order of the survey ---- */
+const COACH=[
+  ['Your first reaction under pressure sets the mood of the room and can stop people speaking up.','tension rising','a meeting','pause for one breath before replying'],
+  ['People stop sharing early concerns when they do not feel heard.','myself jumping to advice','a 1-on-1','ask one question before I offer a solution'],
+  ['Bad news and risks can reach you late, when they cost more to fix.','silence after I share a view','a team meeting','ask "What am I missing?" and thank the first person who answers'],
+  ['Good work that goes unnoticed slowly lowers energy and ownership.','good work','a team meeting or 1-on-1','say what the person did and why it mattered'],
+  ['Holding on to the first plan for too long costs time when things change.','myself defending my first idea','a discussion','name one other option before deciding'],
+  ['Unclear decisions and owners lead to delays, rework and missed commitments.','unclear next steps','a meeting that is ending','confirm one owner and one date']
+];
+const tier=v=>v>=21?'Consistent Strength':v>=16?'Emerging':v>=11?'Inconsistent':'Priority Focus'; // the total score bands divided by six
 
 /* ---- pages ---- */
-const band=t=>D.bands.find(b=>t>=b[0])||D.bands[D.bands.length-1],r1=x=>Math.round(x*10)/10;
-const bar=(n,v,m,c='',note='')=>`<div class="d ${c}"><span>${esc(n)}</span><i><u style="width:${v/m*100}%"></u></i><b>${r1(v)} / ${m}</b>${note?`<em>${esc(note)}</em>`:''}</div>`;
-function pillars(d,a){
-  const lo=Math.min(...d),flat=lo===Math.max(...d);
-  return D.pillars.map((p,i)=>bar(p,d[i*2]+d[i*2+1],50,'p')+[i*2,i*2+1].map(k=>bar(D.dims[k],d[k],25,!flat&&d[k]===lo?'low':'',D.focus[k])).join('')).join('')
-    +(a?bar('Decision Making (Q26-28)',sum(a.slice(25,28)),15,'s')+bar('Accountability (Q29-30)',sum(a.slice(28)),10,'s'):'');
+const NAME='7-Minute Neuro-Aligned Leadership Mirror',PN=['Self & Relational Foundation','Team Climate','Adaptive Execution'];let tab='basic';
+const band=t=>D.bands.find(b=>t>=b[0])||D.bands[D.bands.length-1],r1=x=>Math.round(x*10)/10,dmy=t=>new Date(t).toLocaleDateString('en-GB');
+const bar=(v,m)=>`<span class="bar"><u style="width:${v/m*100}%"></u></span>`;
+const dial=(v,m,label)=>`<div class="dial"><svg viewBox="0 0 200 106" aria-hidden="true" fill="none" stroke-width="13" stroke-linecap="round"><defs><linearGradient id="g${m}"><stop stop-color="#f4a48f"/><stop offset=".55" stop-color="#8d9be6"/><stop offset="1" stop-color="#2b3fae"/></linearGradient></defs><path d="M10 98A90 90 0 0 1 190 98" stroke="#dfe3f5"/><path d="M10 98A90 90 0 0 1 190 98" stroke="url(#g${m})" pathLength="100" stroke-dasharray="${v/m*100} 200"/></svg><div><span class="num">${r1(v)}</span><p>${label}</p></div></div>`;
+const hero=(eb,h,sub)=>`<div class="hero">${BRAIN}<div><p class="eb">${esc(eb)}</p><h1 tabindex="-1">${esc(h).replace('Neuro-Aligned','<span style="white-space:nowrap">Neuro-Aligned</span>')}</h1><p class="sub">${sub}</p></div></div>`;
+const foot=n=>`<div class="foot"><span>${NAME} &bull; ${esc(D.brand)}</span><span>${n}</span></div>`;
+const pillars=d=>`<table><thead><tr><th>Pillar</th><th class="v">Score (/50)</th><th class="b">Relative Visual</th></tr></thead><tbody>${PN.map((p,i)=>{const v=d[i*2]+d[i*2+1];return`<tr><td>${esc(p)} <small>(Q${i*10+1}&ndash;Q${i*10+10})</small></td><td class="v">${r1(v)}</td><td class="b">${bar(v,50)}</td></tr>`}).join('')}</tbody></table>`;
+const dims=(d,a)=>`<table><thead><tr><th>Dimension</th><th class="v">Score</th><th>Tier</th><th class="b">Relative Visual</th></tr></thead><tbody>${D.dims.map((n,i)=>`<tr><td>${esc(n)}</td><td class="v">${r1(d[i])} / 25</td><td class="t">${tier(Math.round(d[i]))}</td><td class="b">${bar(d[i],25)}</td></tr>`).join('')}${a?[['Decision Making (Q26&ndash;Q28)',sum(a.slice(25,28)),15],['Accountability (Q29&ndash;Q30)',sum(a.slice(28)),10]].map(x=>`<tr class="sub1"><td>${x[0]}</td><td class="v">${x[1]} / ${x[2]}</td><td></td><td class="b">${bar(x[1],x[2])}</td></tr>`).join(''):''}</tbody></table>`;
+const focus=d=>{const i=d.indexOf(Math.min(...d));return`<div class="focus">${dial(d[i],25,'')}<div><p><b>Highest-Leverage Focus Area:</b> ${esc(D.dims[i])} &mdash; <b>${r1(d[i])} / 25</b> (${tier(Math.round(d[i]))})</p><p><b>Why it matters right now:</b> ${esc(COACH[i][0])}</p></div></div>`};
+const score=(t,label,b,extra)=>`<div class="score">${dial(t,150,label)}<div>${extra||''}<p class="note">Working Band</p><h3>${esc(b[1])}</h3><p>${esc(b[3])}</p></div></div>`;
+
+function basic(p){
+  const b=band(p.t),c=COACH[p.d.indexOf(Math.min(...p.d))],mail=/^\S+@\S+\.\S+$/.test(D.contact);
+  return `<article class="sheet basic">${hero(D.brand+' \u2022 Complimentary Basic Report',NAME,'<b>30-Item Self-Reflection Diagnostic</b> for Middle Managers &amp; Corporate Leaders')}<div class="body">
+    <p class="lead"><b>Note:</b> A self-reflection coaching diagnostic built to highlight patterns across self-regulation, team climate, and execution.</p>
+    <h2>1. Snapshot &amp; Overall Score</h2>
+    <dl class="who"><dt>Participant</dt><dd>${esc(p.name||'Not Given')}</dd><dt>Date</dt><dd>${dmy(p.time)}</dd><dt>Role</dt><dd>${esc(p.role||'Not Given')}</dd><dt>Company</dt><dd>${esc(p.company||'Not Given')}</dd></dl>
+    ${score(p.t,'Total Score / 150',b)}
+    <h2>2. Three-Pillar Summary</h2>${pillars(p.d)}
+    <h2>3. Primary Focus Dimension</h2>${focus(p.d)}
+    <h2>4. Micro-Habit Starter Prompt</h2><p class="cue"><b>7-Day Cue:</b> When I notice <b>${esc(c[1])}</b> in <b>${esc(c[2])}</b>, I will <b>${esc(c[3])}</b>.</p>
+    <div class="more"><h2>5. What&rsquo;s in the Comprehensive Report</h2><p>Your complimentary mirror covers the macro pillars and one starting focus. The <b>Comprehensive Report</b> (unlocked via a debrief or coaching engagement) adds:</p>
+    <ul><li>All <b>six dimension scores</b> and tier labels (including the Decision Making vs. Accountability split)</li><li>Cross-pillar tension notes and item-level hotspots</li><li>A <b>30-day habit &amp; environment plan</b> (or cohort/team overlay for HR &amp; MDs)</li></ul>
+    <p><b>Book a 15-minute debrief:</b> ${mail?`<a href="mailto:${esc(D.contact)}">${esc(D.contact)}</a>`:esc(D.contact)}</p></div>
+  </div>${foot('Page 1 of 1')}</article>`;
+}
+function full(p){
+  const q=p.answers.map((v,i)=>({v,i})),low=[...q].sort((x,y)=>x.v-y.v||x.i-y.i).slice(0,3),item=(x,c)=>`<div class="q ${c}"><span>Q${x.i+1}. ${esc(D.questions[x.i])}</span><b>${x.v} - ${RATE[x.v]||''}</b></div>`,b=band(p.t);
+  return `<article class="sheet full">${hero('Full Details, For Admin Only',p.title,esc([p.role,p.company,dmy(p.time)].filter(Boolean).join(', ')))}<div class="body">
+    ${score(p.t,'Total Score / 150',b)}<h2>Recommended Focus</h2><p>${esc(b[4])}</p>
+    <h2>Three-Pillar Summary</h2>${pillars(p.d)}<h2>All Six Dimensions</h2>${dims(p.d,p.answers)}
+    <h2>Lowest-Scoring Behaviours</h2>${low.map(x=>item(x,'bad')).join('')}
+    <div class="qs"><h2>Question By Question</h2>${D.dims.map((n,i)=>`<h4>${esc(n)}</h4>`+q.slice(i*5,i*5+5).map(x=>item(x,'')).join('')).join('')}</div>
+    <p class="note" style="margin-top:22px">Self-rated over the past three months. This is a reflection on habits. It does not measure brain activity or diagnose anything.</p></div>${foot('Admin Copy')}</article>`;
 }
 function view(){
-  const p=D.people.find(x=>x.id===sel);
+  const p=D.people.find(x=>x.id===sel),save='<button class="go" data-print>Save As PDF</button>';
   if(!p){
-    const a=shown(),c=$('co').value,d=D.dims.map((_,i)=>avg(a.map(x=>x.d[i]))),t=avg(a.map(x=>x.t));
-    sea(a.length?t:150);document.title='Anchor Index Results';
-    $('view').innerHTML=`<div class="who"><h1 tabindex="-1">${esc(c||'All Leaders')}</h1>${a.length?'<button class="go act" data-print>Save As PDF</button>':''}</div>`+(a.length?`<div class="k"><div><b>${a.length}</b>Finished</div><div><b>${r1(t)}</b>Average Score /150</div><div><b>${a.filter(x=>x.interested).length}</b>Want It For Company</div></div>
-      <h3>Average By Pillar And Dimension</h3>${pillars(d)}<h3>Leaders In Each Profile</h3>${D.bands.map(b=>{const n=a.filter(x=>band(x.t)===b).length;return`<div class="d"><span>${esc(b[1])}</span><i><u style="width:${n/a.length*100}%"></u></i><b>${n}</b></div>`}).join('')}`:'<p style="margin-top:16px">No results to show yet.</p>');
+    const a=shown(),c=$('co').value,d=D.dims.map((_,i)=>avg(a.map(x=>x.d[i]))),t=avg(a.map(x=>x.t));document.title='Leadership Mirror Results';
+    $('view').innerHTML=(a.length?`<div class="tabs act">${save}</div>`:'')+`<article class="sheet full">${hero(D.brand+' \u2022 Group Summary',c||'All Leaders',NAME)}<div class="body">`+(a.length?`<h2 style="margin-top:0">1. Snapshot &amp; Overall Score</h2>${score(t,'Average Score / 150',band(Math.round(t)),`<div class="k"><p><b>${a.length}</b>Finished</p><p><b>${a.filter(x=>x.interested).length}</b>Want It For Company</p></div><br>`)}
+      <h2>2. Three-Pillar Summary</h2>${pillars(d)}<h2>3. Primary Focus Dimension</h2>${focus(d)}<h2>4. All Six Dimensions</h2>${dims(d)}
+      <h2>5. Leaders In Each Band</h2><table><tbody>${D.bands.map(b=>{const n=a.filter(x=>band(x.t)===b).length;return`<tr><td>${esc(b[1])} <small>(${esc(b[2])})</small></td><td class="v">${n}</td><td class="b">${bar(n,a.length)}</td></tr>`}).join('')}</tbody></table>`:'<p>No results to show yet.</p>')+`</div>${foot('Admin Copy')}</article>`;
     return;
   }
-  const b=band(p.t),q=p.answers.map((v,i)=>({v,i})),low=[...q].sort((x,y)=>x.v-y.v||x.i-y.i).slice(0,3),item=(x,c)=>`<div class="q ${c}"><span>Q${x.i+1}. ${esc(D.questions[x.i])}</span><b>${x.v} - ${RATE[x.v]||''}</b></div>`;
-  sea(p.t);document.title='Anchor Index Report - '+p.title;
-  $('view').innerHTML=`<div class="who"><div><h1 tabindex="-1">${esc(p.title)}</h1><p style="margin-top:8px">${esc([p.role,p.company].filter(Boolean).join(', '))}</p><p class="note">Completed on ${day(p.time)}</p></div><button class="go act" data-print>Save As PDF</button></div>
-    <p class="note act">${esc([p.email,p.phone,p.source&&'Source: '+p.source,p.status&&'Status: '+p.status].filter(Boolean).join('  |  '))}${p.interested?' <span class="tag">Wants it for their company</span>':''}</p>
-    <div class="top"><div class="num">${p.t} <small>/ 150</small></div><div><p class="note">Profile, score band ${esc(b[2])}</p><h2>${esc(b[1])}</h2></div></div>
-    <div class="two"><div><h3>What It Means (Brain-State Lens)</h3><p>${esc(b[3])}</p></div><div><h3>Recommended Focus</h3><p>${esc(b[4])}</p></div></div>
-    <h3>Scores By Pillar And Dimension</h3>${pillars(p.d,p.answers)}
-    <h3>Lowest-Scoring Behaviours</h3>${low.map(x=>item(x,'bad')).join('')}
-    <div class="qs"><h3>Question By Question</h3>${D.dims.map((n,i)=>`<h4>${esc(n)}</h4>`+q.slice(i*5,i*5+5).map(x=>item(x,'')).join('')).join('')}</div>
-    <p class="note" style="margin-top:28px">Self-rated over the past three months. This is a reflection on habits. It does not measure brain activity or diagnose anything.<br>From ${esc(D.brand)}, ${esc(D.contact)}</p>`;
+  document.title='Leadership Mirror Report - '+p.title;
+  $('view').innerHTML=`<div class="tabs act"><button class="tab" data-tab="basic" aria-pressed="${tab==='basic'}">Basic Report</button><button class="tab" data-tab="full" aria-pressed="${tab==='full'}">Full Details</button>${save}</div>
+    <p class="note info act">${esc([p.email,p.phone,p.source&&'Source: '+p.source,p.status&&'Status: '+p.status].filter(Boolean).join('  |  '))}${p.interested?' <span class="tag">Wants it for their company</span>':''}</p>${tab==='basic'?basic(p):full(p)}`;
 }
-$('view').onclick=e=>{if(e.target.closest('[data-print]'))print()};
+$('view').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;view();$('view').querySelector(`[data-tab=${tab}]`).focus()}else if(e.target.closest('[data-print]'))print()};
 
 /* ---- start ---- */
 const saved=box(()=>sessionStorage.getItem(K))||box(()=>localStorage.getItem(K));
