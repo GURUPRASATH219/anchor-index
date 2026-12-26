@@ -41,7 +41,7 @@ h1:focus,h2:focus{outline:0}
 #intro>div{width:100%;padding-inline:max(clamp(20px,5vw,56px),calc((100% - 1008px)/2))}
 .hero{position:relative;overflow:hidden;background:var(--sky);padding-block:clamp(36px,8vh,84px) clamp(28px,6vh,60px)}
 #intro h1{font-size:clamp(36px,5.2vw,62px);max-width:15em}
-.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}.hero .sub{margin-top:18px}@media(min-width:701px){.hero h1,.hero h2{max-width:min(730px,60vw)!important}#ask .mid{max-width:min(680px,58vw)}#info>div{max-width:min(600px,58vw)}#end>*{max-width:52vw}}
+.sub{font-size:21px;font-weight:500;line-height:1.35;letter-spacing:0}.hero .sub{margin-top:18px}@media(min-width:701px){.hero h1,.hero h2{max-width:min(730px,60vw)!important}#ask .mid{max-width:min(680px,58vw)}#info>div{max-width:min(600px,58vw)}#end>*{max-width:min(560px,46vw)}}
 .how{display:grid;gap:26px;padding-block:clamp(26px,5vh,48px)}.how h2{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:8px}.how p{max-width:46em}
 .scale{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line)}
 .scale li{padding:14px 0;font-weight:500}
@@ -64,7 +64,7 @@ h1:focus,h2:focus{outline:0}
 .acts{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}#next{margin-left:auto}
 @media(max-width:900px){.head{display:none}.row{grid-template-columns:2em minmax(0,1fr);padding:14px 0}.pts,.now{grid-column:2}.now{display:block;color:var(--sea);font-weight:500}.pts{justify-items:start;max-width:420px}.pts span{width:44px;height:44px}}
 @media(max-width:700px){
-.hero{padding-top:138px}#app>#info{justify-content:flex-start}
+.hero{padding-top:138px}#app>#info,#app>#end{justify-content:flex-start}#app>#end{padding-top:calc(14svh + 90px)}
 .scale{grid-template-columns:1fr;border-bottom:0}.scale li{padding:9px 0;border-bottom:1px solid var(--line)}
 #app>#ask{padding-block:22px 24px}#ask .mid{margin-block:auto 24px;min-height:0;padding-top:16px}@media(min-height:700px){#ask .mid{min-height:216px}}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:52px;padding:8px 16px}
 }
@@ -130,7 +130,7 @@ form .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}
   <h2 id="endH" tabindex="-1"></h2>
   <h2 class="sub" id="endP"></h2>
   <div id="retry" hidden><button class="go" id="send">Try Again</button></div>
-  <div id="more" hidden><p style="margin-bottom:16px">Would you like your leadership team to take this too?</p><button class="go" id="want">I Want This For My Company</button><p id="wantMsg" role="status"></p></div>
+  <div id="more" hidden><p style="margin-bottom:30px;font-size:clamp(14px,4.2vw,19px);overflow-wrap:anywhere">Our team will send you the basic report. Please contact <a href="mailto:sivaraman@ikigaigrowthconsulting.com" style="color:var(--sea)">sivaraman@ikigaigrowthconsulting.com</a> for the comprehensive report.</p><p style="margin-bottom:16px">Would you like your leadership team to take this too?</p><button class="go" id="want">I Want This For My Company</button><p id="wantMsg" role="status"></p></div>
   <div><button class="txt" id="again" hidden>Start Again</button></div>
 </section>
 </main>
@@ -294,8 +294,8 @@ async function post(x){
   const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({id:S.id,answers:S.a,src,code,...x})}),j=await r.json();
   if(!j.ok)throw Error(j.error);
 }
-function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('retry').hidden=!retry;$('more').hidden=!done;$('again').hidden=!done;$('want').hidden=S.want;$('wantMsg').textContent=S.want?'Thank you. We will talk to you about it.':''}
-const thanks=()=>API_URL?say('Thank You','Our Team Will Contact You With Your Result',false,true):say('Preview Mode','Nothing Was Sent',false,true);
+function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('endP').hidden=!p;$('retry').hidden=!retry;$('more').hidden=!done;$('again').hidden=!done;$('want').hidden=S.want;$('wantMsg').textContent=S.want?'Thank you. We will talk to you about it.':''}
+const thanks=()=>API_URL?say('Thank You For Participating In The Survey','',false,true):say('Preview Mode','Nothing Was Sent',false,true);
 let busy=false;
 async function finish(focus){
   if(focus)scrollTo(0,0);
