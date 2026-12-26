@@ -149,6 +149,7 @@ const COACH=[
 const tier=v=>v>=21?'Consistent Strength':v>=16?'Emerging':v>=11?'Inconsistent':'Priority Focus'; // the total score bands divided by six
 
 /* ---- pages ---- */
+const DEBRIEF='sivaraman@ikigaigrowthconsulting.com'; // where people book the 15-minute debrief
 const NAME='7-Minute Neuro-Aligned Leadership Mirror',PN=['Self & Relational Foundation','Team Climate','Adaptive Execution'];let tab='basic';
 const band=t=>D.bands.find(b=>t>=b[0])||D.bands[D.bands.length-1],r1=x=>Math.round(x*10)/10,dmy=t=>new Date(t).toLocaleDateString('en-GB');
 const bar=(v,m)=>`<span class="bar"><u style="width:${v/m*100}%"></u></span>`;
@@ -161,7 +162,7 @@ const focus=d=>{const i=d.indexOf(Math.min(...d));return`<div class="focus">${di
 const score=(t,label,b,extra)=>`<div class="score">${dial(t,150,label)}<div>${extra||''}<p class="note">Working Band</p><h3>${esc(b[1])}</h3><p>${esc(b[3])}</p></div></div>`;
 
 function basic(p){
-  const b=band(p.t),c=COACH[p.d.indexOf(Math.min(...p.d))],mail=/^\S+@\S+\.\S+$/.test(D.contact);
+  const b=band(p.t),c=COACH[p.d.indexOf(Math.min(...p.d))];
   return `<article class="sheet basic">${hero(D.brand+' \u2022 Complimentary Basic Report',NAME,'<b>30-Item Self-Reflection Diagnostic</b> for Middle Managers &amp; Corporate Leaders')}<div class="body">
     <p class="lead"><b>Note:</b> A self-reflection coaching diagnostic built to highlight patterns across self-regulation, team climate, and execution.</p>
     <h2>1. Snapshot &amp; Overall Score</h2>
@@ -172,7 +173,7 @@ function basic(p){
     <h2>4. Micro-Habit Starter Prompt</h2><p class="cue"><b>7-Day Cue:</b> When I notice <b>${esc(c[1])}</b> in <b>${esc(c[2])}</b>, I will <b>${esc(c[3])}</b>.</p>
     <div class="more"><h2>5. What&rsquo;s in the Comprehensive Report</h2><p>Your complimentary mirror covers the macro pillars and one starting focus. The <b>Comprehensive Report</b> (unlocked via a debrief or coaching engagement) adds:</p>
     <ul><li>All <b>six dimension scores</b> and tier labels (including the Decision Making vs. Accountability split)</li><li>Cross-pillar tension notes and item-level hotspots</li><li>A <b>30-day habit &amp; environment plan</b> (or cohort/team overlay for HR &amp; MDs)</li></ul>
-    <p><b>Book a 15-minute debrief:</b> ${mail?`<a href="mailto:${esc(D.contact)}">${esc(D.contact)}</a>`:esc(D.contact)}</p></div>
+    <p><b>Book a 15-minute debrief:</b> <a href="mailto:${DEBRIEF}">${DEBRIEF}</a></p></div>
   </div>${foot('Page 1 of 1')}</article>`;
 }
 function full(p){
