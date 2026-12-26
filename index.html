@@ -47,9 +47,9 @@ h1:focus,h2:focus{outline:0}
 .scale li{padding:14px 0;font-weight:500}
 #ask .top,#rev .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #bar{position:fixed;inset:0 0 auto 0;height:6px;background:#eceef8}#bar i{display:block;height:100%;background:var(--sea);transition:width .3s}
-#app>#ask{justify-content:space-between;padding-block:34px 44px}
-#ask h2{font-weight:400;font-size:clamp(25px,3.3vw,42px);line-height:1.2;letter-spacing:-.015em}
-#ask .mid{display:grid;gap:18px}
+#app>#ask{--q:clamp(25px,3.3vw,42px);justify-content:flex-start;gap:0;padding-block:34px clamp(44px,13vh,150px)}
+#ask h2{font-weight:400;font-size:var(--q);line-height:1.2;letter-spacing:-.015em}
+#ask .mid{display:grid;gap:18px;align-content:end;margin-block:auto 44px;min-height:calc(var(--q)*4.8 + 42px)}#opts{margin-bottom:auto}
 #opts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 #opts button{text-align:center;font-weight:500;background:#ffffffd9;border:1px solid #b9bdd6;border-radius:12px;padding:14px 10px;min-height:72px;transition:background .25s,border-color .25s,color .25s}
 @media(hover:hover){#opts button:not([aria-pressed=true]):hover{background:#fdf1ec}}
@@ -66,7 +66,7 @@ h1:focus,h2:focus{outline:0}
 @media(max-width:700px){
 .hero{padding-top:138px}#app>#info{justify-content:flex-start}
 .scale{grid-template-columns:1fr;border-bottom:0}.scale li{padding:9px 0;border-bottom:1px solid var(--line)}
-#app>#ask{padding-block:22px 24px;gap:16px}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:52px;padding:8px 16px}
+#app>#ask{padding-block:22px 24px}#ask .mid{margin-block:auto 24px;min-height:0;padding-top:16px}@media(min-height:700px){#ask .mid{min-height:216px}}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:52px;padding:8px 16px}
 }
 </style>
 <section id="intro">
@@ -219,7 +219,7 @@ const brain=(()=>{
     D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;
     // The brain always sits in its own clear space, never behind words
     const p=m?(hero?[.32,82,74,.9]:S.i===-1?[.2,W-58,62,.9]:S.i<N?[.19,W*.41,44,1]:[H<640?.2:Math.min(.44,H/1750),H<640?54:90,H<640?54:H*.14,.8])
-      :hero?[Math.min(H*.94/300,W*.3/340),W*.8,H*.5,.85]:S.i>N?[Math.min(W*(W<1000?.32:.4)/340,H*.7/300),W*(W<1000?.8:.75),H*.48,.6]:[Math.min(W*.29/340,H*.62/300),W*.805,H*.42,.6];
+      :hero?[Math.min(H*.94/300,W*.3/340),W*.8,H*.5,.85]:S.i>N?[Math.min(W*(W<1000?.32:.4)/340,H*.7/300),W*(W<1000?.8:.75),H*.48,.6]:S.i<0?[Math.min(W*.29/340,H*.62/300),W*.805,H*.42,.6]:(q=>[Math.min(W*.29/340,(q.height/2+36)/150),W*.805,q.top-r.top+q.height/2,.6])(document.querySelector('.mid').getBoundingClientRect());
     [k,cx,cy,dim]=p;z=Math.max(1,.55/k);draw();
   }
   function draw(){
