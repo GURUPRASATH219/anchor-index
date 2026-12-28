@@ -110,8 +110,7 @@ form .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}
 <section id="info" hidden>
   <div>
     <button class="txt" id="back0" type="button">Back</button>
-    <h2 id="infoH" tabindex="-1">Before You Begin</h2>
-    <h2 class="sub" style="margin:14px 0 24px">Tell Us Where To Send Your Result</h2>
+    <h2 id="infoH" tabindex="-1" style="margin:10px 0 28px">Before You Begin</h2>
     <form id="f" novalidate>
       <label>Your Name<input id="name" autocomplete="name" maxlength="100"></label>
       <label>Your Role<input id="role" autocomplete="organization-title" maxlength="100"></label>
@@ -123,7 +122,6 @@ form .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}
       <p id="msg" class="all" role="alert"></p>
       <div class="all"><button class="go">Start The Questions</button></div>
     </form>
-    <p class="note" style="margin-top:20px">Questions, or want your details removed? Write to <span class="contact"></span>.</p>
   </div>
 </section>
 <section id="end" hidden>
@@ -219,7 +217,7 @@ const brain=(()=>{
     D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;
     // The brain always sits in its own clear space, never behind words
     const p=m?(hero?[.32,82,74,.9]:S.i===-1?[.2,W-58,62,.9]:S.i<N?[.19,W*.41,44,1]:[H<640?.2:Math.min(.44,H/1750),H<640?54:90,H<640?54:H*.14,.8])
-      :hero?[Math.min(H*.94/300,W*.3/340),W*.8,H*.5,.85]:S.i>N?[Math.min(W*(W<1000?.32:.4)/340,H*.7/300),W*(W<1000?.8:.75),H*.48,.6]:S.i<0?[Math.min(W*.29/340,H*.62/300),W*.805,H*.42,.6]:(q=>[Math.min(W*.29/340,(q.height/2+36)/150),W*.805,q.top-r.top+q.height/2,.6])(document.querySelector('.mid').getBoundingClientRect());
+      :hero?[Math.min(H*.94/300,W*.3/340),W*.8,H*.5,.85]:S.i>N?[Math.min(W*(W<1000?.32:.4)/340,H*.7/300),W*(W<1000?.8:.75),H*.48,.6]:S.i<0?[Math.min(W*.29/340,H*.62/300),W*.805,H*.5,.6]:(q=>[Math.min(W*.29/340,(q.height/2+36)/150),W*.805,q.top-r.top+q.height/2,.6])(document.querySelector('.mid').getBoundingClientRect());
     [k,cx,cy,dim]=p;z=Math.max(1,.55/k);draw();
   }
   function draw(){
