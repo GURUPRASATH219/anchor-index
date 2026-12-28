@@ -177,11 +177,11 @@ function basic(p){
   </div>${foot('Page 1 of 1')}</article>`;
 }
 function full(p){
-  const q=p.answers.map((v,i)=>({v,i})),low=[...q].sort((x,y)=>x.v-y.v||x.i-y.i).slice(0,3),item=(x,c)=>`<div class="q ${c}"><span>Q${x.i+1}. ${esc(D.questions[x.i])}</span><b>${x.v} - ${RATE[x.v]||''}</b></div>`,b=band(p.t);
+  const q=p.answers.map((v,i)=>({v,i})),f=p.d.indexOf(Math.min(...p.d)),low=q.slice(f*5,f*5+5).sort((x,y)=>x.v-y.v||x.i-y.i).slice(0,3),item=(x,c)=>`<div class="q ${c}"><span>Q${x.i+1}. ${esc(D.questions[x.i])}</span><b>${x.v} - ${RATE[x.v]||''}</b></div>`,b=band(p.t);
   return `<article class="sheet full">${hero('Full Details, For Admin Only',p.title,esc([p.role,p.company,dmy(p.time)].filter(Boolean).join(', ')))}<div class="body">
     ${score(p.t,'Total Score / 150',b)}<h2>Recommended Focus</h2><p>${esc(b[4])}</p>
     <h2>Three-Pillar Summary</h2>${pillars(p.d)}<h2>All Six Dimensions</h2>${dims(p.d,p.answers)}
-    <h2>Lowest-Scoring Behaviours</h2>${low.map(x=>item(x,'bad')).join('')}
+    <h2>Lowest-Scoring Behaviours In ${esc(D.dims[f])}</h2>${low.map(x=>item(x,'bad')).join('')}
     <div class="qs"><h2>Question By Question</h2>${D.dims.map((n,i)=>`<h4>${esc(n)}</h4>`+q.slice(i*5,i*5+5).map(x=>item(x,'')).join('')).join('')}</div>
     <p class="note" style="margin-top:22px">Self-rated over the past three months. This is a reflection on habits. It does not measure brain activity or diagnose anything.</p></div>${foot('Admin Copy')}</article>`;
 }
