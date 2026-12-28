@@ -128,8 +128,7 @@ form .ck{grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:15px}
   <h2 id="endH" tabindex="-1"></h2>
   <h2 class="sub" id="endP"></h2>
   <div id="retry" hidden><button class="go" id="send">Try Again</button></div>
-  <div id="more" hidden><p style="margin-bottom:30px;font-size:clamp(14px,4.2vw,19px);overflow-wrap:anywhere">Our team will send you the basic report. Please contact <a href="mailto:sivaraman@ikigaigrowthconsulting.com" style="color:var(--sea)">sivaraman@ikigaigrowthconsulting.com</a> for the comprehensive report.</p><p style="margin-bottom:16px">Would you like your leadership team to take this too?</p><button class="go" id="want">I Want This For My Company</button><p id="wantMsg" role="status"></p></div>
-  <div><button class="txt" id="again" hidden>Start Again</button></div>
+  <div id="more" hidden><p style="font-size:clamp(14px,4.2vw,19px);overflow-wrap:anywhere">Our team will send you the basic report. Please contact <a href="mailto:sivaraman@ikigaigrowthconsulting.com" style="color:var(--sea)">sivaraman@ikigaigrowthconsulting.com</a> for the comprehensive report.</p></div>
 </section>
 </main>
 
@@ -180,9 +179,9 @@ const $=i=>document.getElementById(i), C=CONFIG, N=C.questions.length, KEY='anch
 const SCALE=['Rarely','Occasionally','Sometimes','Often','Consistently'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-const blank=()=>({id:newId(),a:[],i:-2,d:{},saved:false,want:false});
+const blank=()=>({id:newId(),a:[],i:-2,d:{},saved:false});
 let S=blank(),orgName='';
-try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&Array.isArray(o.a))S=o}catch(e){}
+try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&Array.isArray(o.a)&&!o.saved)S=o}catch(e){}
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=new URLSearchParams(location.search),src=(P.get('src')||'').slice(0,40),code=(P.get('c')||'').slice(0,40);
 const brand=()=>{document.querySelectorAll('.brand').forEach(e=>e.textContent=C.brand);document.querySelectorAll('.contact').forEach(e=>e.textContent=C.contact)};brand();
@@ -292,7 +291,7 @@ async function post(x){
   const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({id:S.id,answers:S.a,src,code,...x})}),j=await r.json();
   if(!j.ok)throw Error(j.error);
 }
-function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('endP').hidden=!p;$('retry').hidden=!retry;$('more').hidden=!done;$('again').hidden=!done;$('want').hidden=S.want;$('wantMsg').textContent=S.want?'Thank you. We will talk to you about it.':''}
+function say(h,p,retry,done){$('endH').textContent=h;$('endP').textContent=p;$('endP').hidden=!p;$('retry').hidden=!retry;$('more').hidden=!done}
 const thanks=()=>API_URL?say('Thank You For Participating In The Survey','',false,true):say('Preview Mode','Nothing Was Sent',false,true);
 let busy=false;
 async function finish(focus){
@@ -309,13 +308,6 @@ async function finish(focus){
   $('endH').focus({preventScroll:true});
 }
 $('send').onclick=()=>finish(true);
-$('want').onclick=async()=>{
-  const b=$('want');b.disabled=true;b.textContent='Sending…';
-  try{if(API_URL)await post({type:'interest'});S.want=true;keep();thanks()}
-  catch(e){$('wantMsg').textContent='That did not go through. Please try again, or write to '+C.contact+'.'}
-  b.disabled=false;b.textContent='I Want This For My Company';
-};
-$('again').onclick=()=>{S=blank();keep();$('f').reset();$('company').value=S.d.company=orgName;show(true)};
 show();
 }
 </script>
